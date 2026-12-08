@@ -76,6 +76,10 @@ Zasady:
 - 2026-12-08, użytkownik: praca na mocnym komputerze osobistym. Wydajność nie ogranicza ambicji wyglądu,
   ale zostaje automatyczne obniżanie jakości (dlaczego: plik może być otwierany na słabym sprzęcie szkolnym).
   Otwarte: czy pokaz/oddanie jest na komputerze użytkownika, czy na szkolnym.
+- 2026-12-08, użytkownik: obecne GUI jest zbyt zatłoczone; przed zmianami miał być zainstalowany skill UI/UX.
+  Zainstalowany oficjalny skill Anthropic frontend-design w .claude/skills/frontend-design/ (Apache 2.0, przeczytany,
+  same wskazówki, bez skryptów). Zasada: każdą zmianę wyglądu UI robić według tego skilla (plan tokenów → przegląd
+  → kod → zrzuty i krytyka), a ocenę robić skillem design:design-critique (dlaczego: życzenie użytkownika).
 - Większe modele: przed osadzeniem kompresować (tekstury do 1024 px / WebP, ewentualnie meshopt),
   dlaczego: base64 powiększa plik o ok. 1/3, a całość musi szybko wczytać się na szkolnym komputerze.
 - 2026-12-08, decyzja użytkownika (po konsultacji historyk + programista-3d + research + Carbon):
@@ -87,12 +91,30 @@ Zasady:
   Dobrze, by grupa potwierdziła u nauczyciela, że kawałek lądu obok Platei jest OK.
 (Reszta: patrz „Do ustalenia” w instrukcje_kolonia.md)
 
-## Stan projektu
-- Etap 0: przygotowanie zrobione (agy, recenzent, podagenci, Node). uruchom.cmd / zbuduj.cmd działają bez PATH.
-- Etap 1 (próbka): ZAAKCEPTOWANY 2026-12-08. Wysepka, morze z pianą, dom, statek grecki z brył, oliwki
-  proceduralne; dist/kolonia.html 1,45 MB z file://. Test 8/8 OK, recenzja: raporty/recenzja-etap1.md.
-  statek wikingów w assets/odrzucone/, drzewo-oliwne.glb nieużywane.
-- Etap 2 (cała scena + kamera): W TOKU od 2026-12-08, wariant B-kompakt (patrz Decyzje). Limit 4–5 dni,
-  punkt kontrolny 13.12 → jeśli ląd niegotowy, wariant C. Równolegle łowca modeli: paczka na etapy 4–5.
-- Na etap 3–4: JSON tylko przez import (fetch nie działa z file://), czcionki UI 18–20 px+, kliknięcia tylko LPM.
-  Przed etapem 3 zapytać grupę: nazwy miast, ustrój, liczba osadników, liczba tur, rok wyprawy.
+## Stan projektu (koniec dnia 2026-12-08)
+- Etap 0–1: zrobione, etap 1 zaakceptowany (commit 14013de na gałęzi etap-1; użytkownik zmerguje sam).
+  Pracujemy na gałęzi etap-1 — NIE przełączać na main przed merge'em.
+- Etap 2 (scena B-kompakt): zbudowana; test raporty/test-etap2.md, recenzja raporty/recenzja-etap2.md.
+  Poprawki wyglądu sceny (morze, ciepła Platea z fasetkami, mgła, paleta lądu, kadry, pory roku, obrotTla,
+  przesunięcie kadru w skupNa) zlecone programiście-3d wieczorem; wynik: raporty/zrzuty/etap2-poprawki-*.png.
+  Etap 2 jeszcze NIE pokazany użytkownikowi do akceptacji.
+- Etap 3 (silnik tur/UI na danych tymczasowych dane/przyklad/*): działa, błędy funkcjonalne z testu poprawione.
+- Modele: nieużywane w assets/odrzucone/, wybrane z paczki jako assets/modele/paczka-*.glb (decyzje recenzenta:
+  raporty/recenzja-etap2.md sekcja 5). Cały folder paczki w .gitignore.
+- Konwencja sceny: 1 j. = 1 m, północ = −Z, wschód = +X, środek wyspy (0,0,0), ląd na SW.
+
+## Do zrobienia jutro (w tej kolejności)
+1. Przeczytać raport poprawek sceny (zrzuty etap2-poprawki-*), ocenić.
+2. Ustalenia „Do ustalenia” (użytkownik powierzył mi wybór; propozycja dane/propozycja-ustalen.md, recenzja
+   raporty/recenzja-ustalen.md). Mój wybór, CZEKA NA POTWIERDZENIE: Petrosa (metropolia), Kalikrene (kolonia),
+   obóz bez nazwy, oikista Eudoros, kapłanka Melisa (ogień), 632–612 p.n.e. (ląd od 630), 10 tur, 100 → 600
+   mieszkańców, ustrój A (wybierany oikista + Rada Siedmiu + zgromadzenie, potem coroczni urzędnicy), bez wzmianki
+   o nierównościach, bez pola „przeskok”. Poprawić chronologię T4–T6 (rok 631 jeszcze na Platei), pominąć karę
+   śmierci/klątwy ze Steli i IV 156 (obrzucanie). Cytat Hammera sprawdzić w książce przed użyciem.
+3. Nowy interfejs: plan wg skilla frontend-design przedstawiony 2026-12-08 („trasa podróży” zamiast osi czasu,
+   bez pasków, jeden przycisk „Kronika” z szufladą 3 zakładek, kamera Platea/Ląd/Całość, kolory: głębia #12303C,
+   wapień #EFE7D6, ochra #E2A93B, oliwka #9BB25A (fakt), turkus #5FC3C9 (fikcja/trasa), czcionka Alegreya Sans
+   osadzona). Użytkownik odpisał „Okej”, ale kazał przerwać — potwierdzić jutro przed budową.
+   Po budowie: zrzuty + design:design-critique, potem tester.
+4. Po potwierdzeniu ustaleń: historyk pisze dane/wydarzenia.json i dane/teksty.json (10 tur).
+5. Recenzja Carbon i pokazanie użytkownikowi etapów 2–3. Punkt kontrolny 13.12 (ląd gotowy, inaczej wariant C).

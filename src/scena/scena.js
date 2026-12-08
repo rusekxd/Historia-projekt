@@ -1,12 +1,19 @@
-// Główna scena próbki (etap 1): kawałek wybrzeża Platei, morze, dom osadnika, statek.
+// Główna scena (etap 2): wyspa Platea, cieśnina i wycinek wybrzeża Libii z doliną wadi.
+// Układ współrzędnych i kierunki: patrz uklad.js (1 j. = 1 m, północ = −Z, wschód = +X).
 import * as THREE from 'three';
-import { stworzTeren, MIEJSCE_DOMU } from './teren.js';
+import { stworzTeren } from './teren.js';
 import { stworzMorze } from './morze.js';
 import { stworzSwiatlo } from './swiatlo.js';
 import { stworzKamere } from './kamera.js';
+import { stworzPoryRoku } from './pory.js';
+import { stworzJakosc } from './jakosc.js';
+import { MIEJSCA_ZABUDOWY, stworzZnacznikiMiejsc } from './miejsca.js';
+import { zWyspy, zWybrzeza, brzegLadu, KAT_WYSPY, WIDOKI } from './uklad.js';
 import { stworzDom } from '../obiekty/dom.js';
 import { stworzStatek } from '../obiekty/statek.js';
-import { stworzDrzewaOliwne } from '../obiekty/roslinnosc.js';
+import { stworzRoslinnosc } from '../obiekty/roslinnosc.js';
+import { stworzPtaki } from '../obiekty/ptaki.js';
+import { stworzLodz } from '../obiekty/lodz.js';
 import { dostepneModele } from '../obiekty/modele.js';
 
 const KOLOR_PODSWIETLENIA = new THREE.Color(0xffc861);
@@ -17,26 +24,30 @@ const KOLOR_PODSWIETLENIA = new THREE.Color(0xffc861);
  * @returns {Promise<object>} API sceny (patrz koniec funkcji)
  */
 export async function stworzScene(kontener) {
+  const parametry = new URLSearchParams(window.location.search);
+  const t0 = performance.now();
+
   // --- Renderer ---
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
-  // PCFSoftShadowMap został usunięty w three r18x (ostrzeżenie i przełączenie na PCF),
-  // PCFShadowMap daje miękkie krawędzie przez shadow.radius.
+  // PCFSoftShadowMap został usunięty w three r18x; PCFShadowMap daje miękkie krawędzie przez shadow.radius.
   renderer.shadowMap.type = THREE.PCFShadowMap;
   kontener.appendChild(renderer.domElement);
 
   const scena = new THREE.Scene();
   const swiatlo = stworzSwiatlo(scena);
 
-  // --- Teren i morze ---
+  // --- Teren, morze, roślinność ---
   const teren = stworzTeren();
   scena.add(teren.grupa);
   const morze = stworzMorze(teren);
   scena.add(morze.mesh);
+  const roslinnosc = stworzRoslinnosc(teren);
+  scena.add(roslinnosc.grupa);
+  const tTeren = performance.now();
 
   // --- Rejestr obiektów klikalnych (id zgodne z dane/wydarzenia.json) ---
   const obiekty = new Map();
@@ -46,35 +57,63 @@ export async function stworzScene(kontener) {
     return obiekt;
   }
 
-  // Dom osadnika na wyrównanym placyku.
+  // --- Miejsca pod zabudowę ---
+  const miejscaWgId = new Map(MIEJSCA_ZABUDOWY.map((m) => [m.id, m]));
+  /** Miejsce pod zabudowę: { x, z, promien, wysokosc } albo null. */
+  function miejsce(id) {
+    const m = miejscaWgId.get(id);
+    if (!m) {
+      console.warn(`miejsce: brak miejsca o id "${id}"`);
+      return null;
+    }
+    return { x: m.x, z: m.z, promien: m.promien, wysokosc: m.wysokosc };
+  }
+  /** Kopia listy miejsc (z opisem i obszarem 'platea' | 'lad'). */
+  function listaMiejsc() {
+    return MIEJSCA_ZABUDOWY.map((m) => ({ ...m }));
+  }
+
+  // Dom osadnika (na razie przy obozie na wyspie, frontem do zatoczki).
+  const oboz = miejscaWgId.get('oboz');
   const dom = stworzDom();
-  dom.position.set(MIEJSCE_DOMU.x, teren.wysokosc(MIEJSCE_DOMU.x, MIEJSCE_DOMU.z) - 0.05, MIEJSCE_DOMU.z);
-  dom.rotation.y = 0.12;
+  dom.position.set(oboz.x, oboz.wysokosc - 0.05, oboz.z);
+  dom.rotation.y = -KAT_WYSPY;
   scena.add(zarejestruj('dom-1', dom));
 
-  // Statek zakotwiczony blisko plaży, równolegle do brzegu.
+  // Statek na wodzie w zatoczce, równolegle do brzegu (dziób na SE).
   const statek = await stworzStatek();
-  statek.grupa.position.set(17, 0, 33);
-  statek.grupa.rotation.y = 0.18;
+  const pStatku = zWyspy(35, 116);
+  statek.grupa.position.set(pStatku.x, 0, pStatku.z);
+  statek.grupa.rotation.y = -KAT_WYSPY;
   scena.add(zarejestruj('statek', statek.grupa));
 
-  // Drzewa oliwne przy domu (tylko na trawie).
-  const kandydaci = [
-    { x: -19, z: -5 }, { x: -1, z: -7 }, { x: -16, z: -12 }, { x: 1, z: 1 },
-    { x: -21, z: 3 }, { x: -7, z: -12 }, { x: 4, z: -10 },
+  // Łódź kursująca przez cieśninę: zatoczka Platei ↔ port na lądzie.
+  const trasaLodzi = [
+    zWyspy(75, 112),
+    zWyspy(70, 175),
+    zWybrzeza(70, 330),
+    zWybrzeza(55, brzegLadu(55) - 60),
+    zWybrzeza(45, brzegLadu(45) - 22),
   ];
-  const miejscaDrzew = kandydaci
-    .filter((m) => {
-      const p = teren.probka(m.x, m.z);
-      return p.d > p.bw + 1.5;
-    })
-    .slice(0, 5);
-  const drzewa = await stworzDrzewaOliwne(miejscaDrzew, teren.wysokosc);
-  scena.add(drzewa.grupa);
+  const lodz = stworzLodz(trasaLodzi);
+  scena.add(zarejestruj('lodz', lodz.grupa));
 
-  // --- Kamera ---
+  // Ptaki morskie nad wyspą.
+  const ptaki = stworzPtaki({ x: 0, z: 0 }, 14);
+  scena.add(ptaki.mesh);
+
+  // Znaczniki miejsc pod zabudowę tylko w trybie ?debug.
+  if (parametry.has('debug')) scena.add(stworzZnacznikiMiejsc(teren.wysokosc));
+
+  // --- Kamera, pory roku, jakość ---
   const kam = stworzKamere(renderer.domElement, teren.wysokosc);
   const kamera = kam.kamera;
+  const pory = stworzPoryRoku({
+    swiatlo, morze, scena,
+    odcienZieleni: teren.odcienZieleni,
+    materialyRoslin: roslinnosc.materialy,
+  });
+  const jakosc = stworzJakosc({ renderer, slonce: swiatlo.slonce, morze });
 
   function dopasujRozmiar() {
     const szer = kontener.clientWidth || window.innerWidth;
@@ -136,7 +175,7 @@ export async function stworzScene(kontener) {
 
   function aktualizujPodswietlenie(czas) {
     if (podswietlone.size === 0) return;
-    const sila = 0.35 + 0.2 * Math.sin(czas * 4);
+    const sila = 0.13 + 0.09 * Math.sin(czas * 4); // łagodny puls: kolory i detale obiektu zostają czytelne
     for (const lista of podswietlone.values()) {
       for (const { mesh } of lista) {
         const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
@@ -150,35 +189,57 @@ export async function stworzScene(kontener) {
   const srodek = new THREE.Vector3();
   const rozmiar = new THREE.Vector3();
 
-  /** Kamera płynnie podlatuje do obiektu (bez zmiany widoczności). */
-  function skupNa(id) {
+  /** Domyślne przesunięcie kadru w skupNa: obiekt ok. 12% wysokości ekranu powyżej środka (karta u dołu). */
+  const PRZESUNIECIE_Y = 0.25;
+
+  /**
+   * Kamera płynnie podlatuje do obiektu albo miejsca pod zabudowę (bez zmiany widoczności).
+   * @param {string} id
+   * @param {{ przesuniecieY?: number, czas?: number }} [opcje]  przesuniecieY: ułamek połowy wysokości
+   *   ekranu, o który obiekt wypada powyżej środka (domyślnie 0.25; 0 = w środku kadru)
+   */
+  function skupNa(id, { przesuniecieY = PRZESUNIECIE_Y, czas = 1.8 } = {}) {
     const obiekt = obiekty.get(id);
     if (!obiekt) {
-      console.warn(`skupNa: brak obiektu o id "${id}"`);
+      const m = miejscaWgId.get(id);
+      if (m) {
+        kam.lecDo(new THREE.Vector3(m.x, m.wysokosc, m.z), Math.max(40, m.promien * 3.2), czas, { przesuniecieY });
+        return true;
+      }
+      console.warn(`skupNa: brak obiektu ani miejsca o id "${id}"`);
       return false;
     }
     pudlo.setFromObject(obiekt);
     pudlo.getCenter(srodek);
     pudlo.getSize(rozmiar);
-    const odleglosc = Math.max(16, Math.max(rozmiar.x, rozmiar.y, rozmiar.z) * 2.2);
-    kam.lecDo(srodek, odleglosc);
+    const odleglosc = Math.max(18, Math.max(rozmiar.x, rozmiar.y, rozmiar.z) * 2.5);
+    kam.lecDo(srodek, odleglosc, czas, { przesuniecieY });
     return true;
   }
 
   /**
    * Pokazuje obiekt: robi go widocznym i (domyślnie) kieruje na niego kamerę.
    * @param {string} id
-   * @param {{ przelot?: boolean }} [opcje]
+   * @param {{ przelot?: boolean, przesuniecieY?: number }} [opcje]  przesuniecieY jak w skupNa
    */
-  function pokazObiekt(id, { przelot = true } = {}) {
+  function pokazObiekt(id, { przelot = true, przesuniecieY = PRZESUNIECIE_Y } = {}) {
     const obiekt = obiekty.get(id);
     if (!obiekt) {
       console.warn(`pokazObiekt: brak obiektu o id "${id}"`);
       return false;
     }
     obiekt.visible = true;
-    if (przelot) skupNa(id);
+    if (przelot) skupNa(id, { przesuniecieY });
     return true;
+  }
+
+  /**
+   * Powolny obrót kamery wokół bieżącego celu (tło ekranu tytułowego, ok. 3 min na obrót).
+   * obrotTla(true) włącza, obrotTla(false) wyłącza; sam gaśnie przy pierwszej interakcji użytkownika
+   * (przeciągnięcie, kółko, dotyk). Zwraca stan po zmianie.
+   */
+  function obrotTla(wlacz = true) {
+    return kam.obrotTla(wlacz);
   }
 
   /** Ukrywa obiekt (np. budynek, który powstanie w późniejszej turze). */
@@ -187,6 +248,66 @@ export async function stworzScene(kontener) {
     if (!obiekt) return false;
     obiekt.visible = false;
     return true;
+  }
+
+  // --- Punkty na wodzie (do tras statków; miejsca 'port' i 'przystan-platea' leżą na lądzie) ---
+  const PUNKTY_WODNE = {
+    'woda-zatoczka': zWyspy(35, 116), // kotwicowisko statku w zatoczce Platei
+    'woda-ciesnina': zWybrzeza(60, 320), // środek cieśniny
+    'woda-port': zWybrzeza(45, brzegLadu(45) - 24), // przy porcie na lądzie
+    'woda-polnoc': zWyspy(-60, -260), // otwarte morze na północ od wyspy
+  };
+  /** Punkt na wodzie: { x, z } albo null. */
+  function punktWodny(id) {
+    const p = PUNKTY_WODNE[id];
+    return p ? { x: p.x, z: p.z } : null;
+  }
+
+  // --- Animacja obiektu po trasie (np. statek przypływa z wyspy do portu) ---
+  const animacje = new Map(); // id → { krzywa, czas, t, resolve }
+  /**
+   * Przesuwa zarejestrowany obiekt po trasie. Punkty: {x, z}, id punktu wodnego ('woda-…') albo id miejsca.
+   * @returns {Promise<boolean>} rozwiązywana po dopłynięciu (false, gdy brak obiektu/trasy)
+   */
+  function animujObiekt(id, trasa, { czas = 20, obracaj = true } = {}) {
+    const obiekt = obiekty.get(id);
+    if (!obiekt || !Array.isArray(trasa) || trasa.length === 0) {
+      console.warn(`animujObiekt: brak obiektu "${id}" albo pustej trasy`);
+      return Promise.resolve(false);
+    }
+    const punkty = [new THREE.Vector3(obiekt.position.x, 0, obiekt.position.z)];
+    for (const p of trasa) {
+      const q = typeof p === 'string' ? PUNKTY_WODNE[p] ?? miejscaWgId.get(p) : p;
+      if (q && Number.isFinite(q.x) && Number.isFinite(q.z)) punkty.push(new THREE.Vector3(q.x, 0, q.z));
+    }
+    if (punkty.length < 2) return Promise.resolve(false);
+    const poprzednia = animacje.get(id);
+    if (poprzednia) poprzednia.resolve(false);
+    return new Promise((resolve) => {
+      animacje.set(id, { obiekt, krzywa: new THREE.CatmullRomCurve3(punkty), czas: Math.max(0.5, czas), t: 0, obracaj, resolve });
+    });
+  }
+  /** Skrót: animuje statek osadników ('statek') po trasie. */
+  function animujStatek(trasa, opcje) {
+    return animujObiekt('statek', trasa, opcje);
+  }
+  const tmpP = new THREE.Vector3(), tmpT = new THREE.Vector3();
+  function aktualizujAnimacje(dt) {
+    for (const [id, a] of animacje) {
+      a.t = Math.min(1, a.t + dt / a.czas);
+      const s = a.t * a.t * (3 - 2 * a.t);
+      a.krzywa.getPointAt(s, tmpP);
+      a.obiekt.position.x = tmpP.x;
+      a.obiekt.position.z = tmpP.z;
+      if (a.obracaj) {
+        a.krzywa.getTangentAt(Math.min(0.999, Math.max(0.001, s)), tmpT);
+        a.obiekt.rotation.y = Math.atan2(-tmpT.z, tmpT.x);
+      }
+      if (a.t >= 1) {
+        animacje.delete(id);
+        a.resolve(true);
+      }
+    }
   }
 
   // --- Klikanie obiektów ---
@@ -242,43 +363,93 @@ export async function stworzScene(kontener) {
     return () => sluchacze.delete(fn);
   }
 
+  /** Rejestruje funkcję wywoływaną co klatkę: fn(dt, czas). Zwraca funkcję wypisującą. */
+  const naKlatkeFn = new Set();
+  function naKlatke(fn) {
+    naKlatkeFn.add(fn);
+    return () => naKlatkeFn.delete(fn);
+  }
+
+  // --- Pomiar ?fps: napis w rogu + konsola co 3 s (klatki, wywołania rysowania, trójkąty) ---
+  let pomiarFps = null;
+  if (parametry.has('fps')) {
+    const el = document.createElement('div');
+    el.id = 'licznik-fps';
+    el.style.cssText = 'position:fixed;left:8px;top:8px;z-index:50;padding:6px 10px;border-radius:6px;' +
+      'background:rgba(0,0,0,0.6);color:#fff;font:15px/1.35 Consolas,monospace;pointer-events:none;white-space:pre';
+    document.body.appendChild(el);
+    pomiarFps = { klatki: 0, czas: 0, el };
+  }
+
   // --- Pętla animacji ---
   const zegar = new THREE.Timer();
   zegar.connect(document); // pauza liczenia czasu, gdy karta jest ukryta
-  // ?fps w adresie: co 3 s wypisuje w konsoli średnią liczbę klatek i wywołań rysowania.
-  const pomiarFps = new URLSearchParams(window.location.search).has('fps') ? { klatki: 0, czas: 0 } : null;
   renderer.setAnimationLoop((znacznik) => {
     zegar.update(znacznik);
-    const dt = Math.min(zegar.getDelta(), 0.1);
+    const dtSurowe = zegar.getDelta();
+    const dt = Math.min(dtSurowe, 0.1);
     const czas = zegar.getElapsed();
+    jakosc.klatka(dtSurowe);
+    morze.aktualizuj(czas, kamera);
+    aktualizujAnimacje(dt);
+    statek.aktualizuj(dt, morze.wysokoscFali);
+    lodz.aktualizuj(czas, dt, morze.wysokoscFali);
+    ptaki.aktualizuj(czas);
+    pory.aktualizuj(dt);
+    kam.aktualizuj(dt);
+    swiatlo.aktualizuj(kamera, kam.sterowanie.target);
+    aktualizujPodswietlenie(czas);
+    aktualizujKursor();
+    for (const fn of naKlatkeFn) {
+      try {
+        fn(dt, czas);
+      } catch (blad) {
+        console.error('naKlatke: błąd w funkcji, wypisuję ją.', blad);
+        naKlatkeFn.delete(fn);
+      }
+    }
+    renderer.render(scena, kamera);
     if (pomiarFps) {
       pomiarFps.klatki++;
-      pomiarFps.czas += zegar.getDelta();
+      pomiarFps.czas += dtSurowe;
       if (pomiarFps.czas >= 3) {
         const info = renderer.info.render;
-        console.info(`FPS: ${(pomiarFps.klatki / pomiarFps.czas).toFixed(1)}, rysowania: ${info.calls}, trójkąty: ${info.triangles}`);
+        const tekst = `FPS: ${(pomiarFps.klatki / pomiarFps.czas).toFixed(1)}, rysowania: ${info.calls}, trójkąty: ${info.triangles}, jakość: ${jakosc.poziom}`;
+        console.info(tekst);
+        pomiarFps.el.textContent = tekst.replace(/, /g, '\n');
         pomiarFps.klatki = 0;
         pomiarFps.czas = 0;
       }
     }
-    morze.aktualizuj(czas);
-    statek.aktualizuj(dt, morze.wysokoscFali);
-    kam.aktualizuj(dt);
-    swiatlo.aktualizuj(kamera);
-    aktualizujPodswietlenie(czas);
-    aktualizujKursor();
-    renderer.render(scena, kamera);
   });
 
-  // Parametry testowe w adresie: ?pokaz=dom-1, ?podswietl=statek
-  const parametry = new URLSearchParams(window.location.search);
-  if (parametry.get('pokaz')) pokazObiekt(parametry.get('pokaz'));
-  if (parametry.get('podswietl')) podswietl(parametry.get('podswietl'));
+  /** Płynny przelot do widoku: 'calosc' | 'platea' | 'lad'. */
+  function widok(nazwa, opcje) {
+    return kam.widok(nazwa, opcje);
+  }
+  /** Powrót do widoku startowego ('platea'). */
+  function resetujKamere(opcje) {
+    return kam.widok('platea', opcje);
+  }
+  /** Pora roku: 'wiosna' | 'lato' | 'jesien' | 'zima' (płynnie; { natychmiast: true } bez przejścia). */
+  function ustawPoreRoku(pora, opcje) {
+    return pory.ustaw(pora, opcje);
+  }
+
+  // Parametry testowe w adresie: ?pokaz=dom-1, ?podswietl=statek, ?pora=zima, ?widok=calosc, ?debug, ?fps, ?jakosc=niska
+  // (po setTimeout: wygrywają z ustawieniami startowymi logiki tur, które działają zaraz po utworzeniu sceny)
+  setTimeout(() => {
+    if (parametry.get('pora')) ustawPoreRoku(parametry.get('pora'), { natychmiast: true });
+    if (parametry.get('widok')) widok(parametry.get('widok'), { natychmiast: true });
+    if (parametry.get('pokaz')) pokazObiekt(parametry.get('pokaz'));
+    if (parametry.get('podswietl')) podswietl(parametry.get('podswietl'));
+  }, 0);
 
   const modele = dostepneModele();
   console.info(
-    `Scena gotowa. Modele GLB: ${modele.length ? modele.join(', ') : 'brak (kształty zastępcze)'}; ` +
-      `statek z GLB: ${statek.zGLB ? 'tak' : 'nie'}, drzewa z GLB: ${drzewa.zGLB ? 'tak' : 'nie'}.`
+    `Scena gotowa w ${Math.round(performance.now() - t0)} ms (teren ${Math.round(tTeren - t0)} ms, ` +
+      `trójkąty terenu: ${teren.trojkatyTerenu}). Modele GLB: ${modele.length ? modele.join(', ') : 'brak'}; ` +
+      `roślinność: ${JSON.stringify(roslinnosc.liczby)}; jakość: ${jakosc.tryb}.`
   );
 
   return {
@@ -295,5 +466,28 @@ export async function stworzScene(kontener) {
     zarejestruj,
     wysokoscTerenu: teren.wysokosc,
     wysokoscFali: (x, z) => morze.wysokoscFali(x, z),
+    // etap 2
+    widok,
+    resetujKamere,
+    WIDOKI: Object.keys(WIDOKI),
+    miejsce,
+    listaMiejsc,
+    MIEJSCA_ZABUDOWY: listaMiejsc(),
+    ustawPoreRoku,
+    obrotTla,
+    get obrotTlaWlaczony() {
+      return kam.obrotTlaWlaczony;
+    },
+    get pora() {
+      return pory.nazwa;
+    },
+    naKlatke,
+    punktWodny,
+    PUNKTY_WODNE: Object.keys(PUNKTY_WODNE),
+    animujObiekt,
+    animujStatek,
+    get jakosc() {
+      return jakosc.poziom;
+    },
   };
 }
