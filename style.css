@@ -1,0 +1,10 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #9fc9e0; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2a33; }
+#scena { position: fixed; inset: 0; }
+#scena canvas { display: block; }
+#ladowanie {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-size: 28px; padding: 16px 28px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+}
+#ladowanie.ukryte { display: none; }
