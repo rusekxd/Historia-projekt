@@ -1,0 +1,70 @@
+{
+  "tytulowy": {
+    "tytul": "Kolonia: podróż w nieznane, nowe początki",
+    "opis": "[TYMCZASOWE] Symulacja założenia greckiej kolonii na wyspie Platea i na brzegu Libii."
+  },
+  "koniec": {
+    "tytul": "Koniec symulacji",
+    "tekst": "[TYMCZASOWE] Osadnicy założyli [KOLONIA]. Tu pojawi się podsumowanie: ile trwało zakładanie miasta, kto nim rządził i co zyskały obie strony."
+  },
+  "obiekty": {
+    "dom-1": {
+      "tytul": "Dom osadnika",
+      "tekst": "[TYMCZASOWE] Prosty dom z kamienia i suszonej cegły. Tu historyk opisze, jak mieszkali osadnicy i jakie mieli obowiązki.",
+      "wymaganie": 5,
+      "fakt": false
+    },
+    "statek": {
+      "tytul": "Statek osadników",
+      "tekst": "[TYMCZASOWE] Statek handlowy, którym osadnicy przypłynęli z [MIASTO MACIERZYSTE]. Tu historyk opisze wyprawę i jej czas.",
+      "wymaganie": 1,
+      "fakt": true
+    },
+    "lodz": {
+      "tytul": "Łódź przewozowa",
+      "tekst": "[TYMCZASOWE] Mała łódź kursuje między wyspą a brzegiem Libii. Tu historyk opisze przeprawę.",
+      "wymaganie": null,
+      "fakt": false
+    }
+  },
+  "fakty": [
+    {
+      "temat": "Miejsce kolonii",
+      "fakt": "[TYMCZASOWE] Wyspa Platea u wybrzeży Libii istnieje naprawdę. Szczegóły: [FAKT].",
+      "fikcja": "[TYMCZASOWE] Wygląd wyspy i budynków jest wymyślony przez grupę."
+    },
+    {
+      "temat": "Czas na wyspie",
+      "fakt": "[TYMCZASOWE] Według Herodota osadnicy mieszkali na Platei około dwóch lat.",
+      "fikcja": "[TYMCZASOWE] Codzienne zajęcia osadników: [FIKCJA]."
+    },
+    {
+      "temat": "Miasto na lądzie",
+      "fakt": "[TYMCZASOWE] Osadnicy przenieśli się na ląd. Szczegóły: [FAKT].",
+      "fikcja": "[TYMCZASOWE] Nazwa, układ i mieszkańcy miasta [KOLONIA] są wymyśleni."
+    }
+  ],
+  "zrodla": {
+    "ogolne": [
+      {
+        "tytul": "Herodot, Dzieje, księga IV",
+        "opis": "[TYMCZASOWE] Relacja o założeniu Cyreny i pobycie osadników na Platei. Do uzupełnienia przez historyka (wydanie, tłumacz, numery rozdziałów)."
+      }
+    ],
+    "modele": [
+      { "nazwa": "Greek Merchant ship", "autor": "anreiterlorenz", "licencja": "CC BY 4.0", "link": "https://sketchfab.com/3d-models/greek-merchant-ship-7dc636bb5f284f5ca6f63bf9c7de78ba" },
+      { "nazwa": "Greek altar - Low Poly", "autor": "KillianHzr", "licencja": "CC BY 4.0", "link": "https://sketchfab.com/3d-models/greek-altar-low-poly-a95da6a647c246e7a6f3b51ec11904b4" },
+      { "nazwa": "Greek Temple", "autor": "Alexandre Thomas (Ashtom)", "licencja": "CC-BY 3.0", "link": "https://poly.pizza/m/cdMQnl19MB9" },
+      { "nazwa": "Goat", "autor": "Poly by Google", "licencja": "CC-BY 3.0", "link": "https://poly.pizza/m/bNYS7ETDNCt" },
+      { "nazwa": "Amphora", "autor": "Bruno Oliveira", "licencja": "CC-BY 3.0", "link": "https://poly.pizza/m/7Q8MkXjALbL" },
+      { "nazwa": "Eight Vases", "autor": "Paul Spooner", "licencja": "CC-BY 3.0", "link": "https://poly.pizza/m/083bnosQpkP" },
+      { "nazwa": "Basket", "autor": "Poly by Google", "licencja": "CC-BY 3.0", "link": "https://poly.pizza/m/a0umk-CRRwo" },
+      { "nazwa": "Rowboat", "autor": "jeremy", "licencja": "CC-BY 3.0", "link": "https://poly.pizza/m/7GW6GfvuKkt" },
+      { "nazwa": "Tree", "autor": "Quaternius", "licencja": "CC0 1.0", "link": "https://poly.pizza/m/2paAm1ja4w" },
+      { "nazwa": "Sheep", "autor": "Quaternius", "licencja": "CC0 1.0", "link": "https://poly.pizza/m/C39AUXUUes" },
+      { "nazwa": "Crate", "autor": "Quaternius", "licencja": "CC0 1.0", "link": "https://poly.pizza/m/3VGWnZPXmG" },
+      { "nazwa": "Pedestal", "autor": "Quaternius", "licencja": "CC0 1.0", "link": "https://poly.pizza/m/wUeoDKnFBF" },
+      { "nazwa": "Woman in Dress", "autor": "Quaternius", "licencja": "CC0 1.0", "link": "https://poly.pizza/m/zMyPlQXBzq" }
+    ]
+  }
+}

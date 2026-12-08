@@ -1,0 +1,127 @@
+{
+  "start": {
+    "etykieta": "Początek",
+    "rok": "[ROK]",
+    "pora": "wiosna",
+    "mieszkancy": "[LICZBA]",
+    "akcje": [
+      { "typ": "widok", "cel": "platea" }
+    ]
+  },
+  "tury": [
+    {
+      "nr": 1,
+      "etykieta": "Wypłynięcie",
+      "rok": "[ROK]",
+      "pora": "wiosna",
+      "mieszkancy": "[LICZBA]",
+      "wydarzenia": [
+        {
+          "id": "wyplyniecie",
+          "tytul": "Wypłynięcie z [MIASTO MACIERZYSTE]",
+          "tekst": "[TYMCZASOWE] Osadnicy wsiadają na statek w porcie [MIASTO MACIERZYSTE]. Decyzję o wyprawie podjęto wspólnie, a nad zatoką ma powstać nowy dom dla [LICZBA] osób. Tu historyk opisze, skąd wyruszyli i dlaczego.",
+          "wymaganie": 1,
+          "fakt": false,
+          "kronika": "[TYMCZASOWE] Statek opuszcza port [MIASTO MACIERZYSTE].",
+          "akcje": [
+            { "typ": "skupNa", "cel": "statek" },
+            { "typ": "podswietl", "cel": "statek" }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 2,
+      "etykieta": "Platea",
+      "rok": "[ROK]",
+      "pora": "lato",
+      "mieszkancy": "[LICZBA]",
+      "wydarzenia": [
+        {
+          "id": "przybycie-platea",
+          "tytul": "Przybycie na wyspę Platea",
+          "tekst": "[TYMCZASOWE] Statek dobija do niewielkiej, płaskiej wyspy Platea u wybrzeży Libii. Według Herodota osadnicy zatrzymali się właśnie tu. Szczegóły dotrą od historyka.",
+          "wymaganie": 1,
+          "fakt": true,
+          "kronika": "[TYMCZASOWE] Osadnicy lądują na wyspie Platea.",
+          "akcje": [
+            { "typ": "widok", "cel": "platea" },
+            { "typ": "podswietl", "cel": "statek" }
+          ]
+        },
+        {
+          "id": "oboz-na-platei",
+          "tytul": "Pierwszy obóz",
+          "tekst": "[TYMCZASOWE] Osadnicy rozbijają obóz w osłoniętym miejscu. Stawiają pierwszy dom i dzielą się obowiązkami. Kto kieruje obozem i jak go wybrano, opisze historyk: [USTRÓJ].",
+          "wymaganie": 4,
+          "fakt": false,
+          "kronika": "[TYMCZASOWE] Stanął pierwszy dom w obozie.",
+          "akcje": [
+            { "typ": "pokaz", "cel": "dom-1" },
+            { "typ": "podswietl", "cel": "dom-1" }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "etykieta": "Na wyspie",
+      "rok": "[ROK]",
+      "pora": "jesien",
+      "mieszkancy": "[LICZBA]",
+      "wydarzenia": [
+        {
+          "id": "zycie-na-platei",
+          "tytul": "Dni na wyspie",
+          "tekst": "[TYMCZASOWE] Na wyspie brakuje słodkiej wody i żyznej ziemi, więc osadnicy łowią ryby i zbierają zapasy. Wysłannicy wracają do [MIASTO MACIERZYSTE] po pomoc. Prawa i obowiązki osadników: [LICZBA] zasad do ustalenia.",
+          "wymaganie": 5,
+          "fakt": false,
+          "kronika": "[TYMCZASOWE] Osadnicy gromadzą zapasy na wyspie.",
+          "akcje": [
+            { "typ": "skupNa", "cel": "oboz" }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "etykieta": "Dwa lata",
+      "rok": "[ROK + 1]",
+      "pora": "zima",
+      "mieszkancy": "[LICZBA]",
+      "wydarzenia": [
+        {
+          "id": "dwa-lata",
+          "tytul": "Czas oczekiwania",
+          "tekst": "[TYMCZASOWE] Według Herodota osadnicy mieszkali na Platei około dwóch lat, zanim przenieśli się na ląd. Tu historyk opisze, co robili i jak wyglądała współpraca z [MIASTO MACIERZYSTE].",
+          "wymaganie": 2,
+          "fakt": true,
+          "kronika": "[TYMCZASOWE] Mijają miesiące na wyspie.",
+          "akcje": [
+            { "typ": "widok", "cel": "calosc" }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "etykieta": "Na lądzie",
+      "rok": "[ROK + 2]",
+      "pora": "wiosna",
+      "mieszkancy": "[LICZBA]",
+      "wydarzenia": [
+        {
+          "id": "przenosiny",
+          "tytul": "Przenosiny na ląd",
+          "tekst": "[TYMCZASOWE] Osadnicy przeprawiają się na brzeg Libii, gdzie jest woda i ziemia pod uprawę. Nowe miasto [KOLONIA] jest wymysłem symulacji, nie źródłem historycznym. Korzyści dla osadników i [MIASTO MACIERZYSTE] opisze historyk.",
+          "wymaganie": 6,
+          "fakt": false,
+          "kronika": "[TYMCZASOWE] Powstaje [KOLONIA] na brzegu Libii.",
+          "akcje": [
+            { "typ": "widok", "cel": "lad" }
+          ]
+        }
+      ]
+    }
+  ]
+}

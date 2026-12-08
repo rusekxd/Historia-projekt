@@ -2,3 +2,6 @@ node_modules/
 dist/
 *.log
 .claude/settings.local.json
+# Paczki modeli: surowe pliki źródłowe (FBX/OBJ/blend) tylko lokalnie
+assets/**/LowPolyGreekTemple_v1.0/
+assets/**/*.blend

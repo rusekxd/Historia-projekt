@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { PALETA } from '../scena/paleta.js';
 import { wczytajModel, dopasujModel } from './modele.js';
+import { scalWgMaterialu } from './scal.js';
 
 const DLUGOSC = 20; // m
 // false = zawsze kształt zastępczy (np. gdy model GLB nie pasuje do epoki).
@@ -236,7 +237,7 @@ export async function stworzStatek() {
   } catch (blad) {
     console.warn('Nie udało się przygotować statek.glb, używam kształtu zastępczego.', blad);
   }
-  if (!model) model = stworzStatekZastepczy();
+  if (!model) model = scalWgMaterialu(stworzStatekZastepczy()); // ok. 9 siatek zamiast 23
   kolysanie.add(model);
 
   const tmp = new THREE.Vector3();

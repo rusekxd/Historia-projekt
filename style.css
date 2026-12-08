@@ -1,10 +1,162 @@
 html, body { margin: 0; height: 100%; overflow: hidden; background: #9fc9e0; }
-body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2a33; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #fff; font-size: 20px; line-height: 1.4; }
 #scena { position: fixed; inset: 0; }
 #scena canvas { display: block; }
 #ladowanie {
   position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  font-size: 28px; padding: 16px 28px; border-radius: 12px;
-  background: rgba(255, 255, 255, 0.85);
+  font-size: 28px; padding: 16px 28px; border-radius: 12px; color: #10222f;
+  background: rgba(255, 255, 255, 0.92);
 }
 #ladowanie.ukryte { display: none; }
+
+/* ---------- Interfejs ---------- */
+#ui {
+  --tlo: #10222f; --tlo2: #1b3a4f; --linia: #6fa8c7; --zloto: #ffd166;
+  --fakt: #1d6b2f; --fikcja: #9a4300; --cien: 0 6px 22px rgba(0, 0, 0, 0.45);
+  position: fixed; inset: 0; pointer-events: none; z-index: 10;
+}
+#ui > * { pointer-events: auto; }
+#ui .ukryty { display: none !important; }
+#ui button { font: inherit; }
+#ui h1, #ui h2, #ui h3, #ui p { margin: 0; }
+#ui a { color: var(--zloto); word-break: break-all; }
+#ui :focus-visible { outline: 3px solid var(--zloto); outline-offset: 2px; }
+
+.przycisk {
+  min-height: 44px; padding: 6px 16px; border-radius: 10px; cursor: pointer;
+  background: var(--tlo2); color: #fff; border: 2px solid var(--linia); font-size: 18px; font-weight: 600;
+}
+.przycisk:hover:not(:disabled) { background: #28506b; }
+.przycisk.glowny { background: var(--zloto); color: #10222f; border-color: #fff; font-size: 22px; font-weight: 700; padding: 10px 24px; }
+.przycisk.glowny:hover:not(:disabled) { background: #ffe08f; }
+.przycisk:disabled { opacity: 0.75; cursor: default; background: #4b5b66; color: #e8eef2; border-color: #8a9aa5; }
+.przycisk.zamknij { width: 44px; padding: 0; font-size: 30px; line-height: 1; }
+
+/* Pasek górny */
+#pasek {
+  position: absolute; left: 0; right: 0; top: 0; min-height: 56px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 22px; padding: 6px 14px;
+  background: var(--tlo); border-bottom: 3px solid var(--linia); box-shadow: var(--cien);
+}
+.pole { display: flex; flex-direction: column; line-height: 1.15; }
+.pole .etykieta { font-size: 18px; color: #b9d6e6; }
+.pole .wartosc { font-size: 24px; font-weight: 700; color: #fff; white-space: nowrap; }
+.rozpychacz { flex: 1; }
+#pasek-pora[data-pora="wiosna"] { color: #9be37a; }
+#pasek-pora[data-pora="lato"] { color: #ffd166; }
+#pasek-pora[data-pora="jesien"] { color: #ffa566; }
+#pasek-pora[data-pora="zima"] { color: #a8dcff; }
+
+/* Kronika */
+#kronika { position: absolute; right: 12px; top: 70px; width: 330px; max-height: calc(100% - 70px - 118px - 230px); display: flex; flex-direction: column; }
+#kronika .kronika-przelacznik { align-self: flex-end; box-shadow: var(--cien); }
+.kronika-cialo {
+  margin-top: 8px; background: var(--tlo); border: 2px solid var(--linia); border-radius: 12px; box-shadow: var(--cien);
+  display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  transition: opacity .25s, transform .25s;
+}
+#kronika.zwiniete .kronika-cialo { display: none; }
+.kronika-lista { overflow-y: auto; padding: 8px 12px 12px; }
+.kronika-sekcja h3 { font-size: 19px; color: var(--zloto); margin: 10px 0 6px; }
+.kronika-wpis { border-left: 6px solid var(--fakt); background: var(--tlo2); border-radius: 6px; padding: 6px 10px; margin-bottom: 8px; }
+.kronika-wpis.fikcja { border-left-color: #ff9a4d; }
+.kronika-wpis strong { font-size: 19px; }
+.kronika-wpis p { font-size: 18px; margin: 2px 0 4px; }
+.kronika-wpis-pusty { padding: 10px 4px; font-size: 18px; color: #c7dbe7; }
+
+/* Plakietki */
+.plakietki { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 8px; }
+.plakietki:empty { display: none; }
+.plakietka { font-size: 18px; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 2px solid #fff; color: #fff; }
+.plakietka.fakt { background: var(--fakt); }
+.plakietka.fikcja { background: var(--fikcja); }
+.plakietka.wym { background: #23527a; }
+
+/* Panel obiektu */
+#panel-obiektu {
+  position: absolute; left: 12px; top: 70px; width: 440px; max-width: calc(100% - 24px); max-height: 290px; overflow-y: auto;
+  box-sizing: border-box; padding: 14px 18px 18px; background: var(--tlo); border: 3px solid var(--zloto); border-radius: 14px; box-shadow: var(--cien);
+  animation: wsuw-prawa .3s ease-out;
+}
+#panel-obiektu h2 { font-size: 26px; padding-right: 52px; color: var(--zloto); }
+#panel-obiektu p { font-size: 20px; }
+#panel-obiektu .zamknij { position: absolute; right: 8px; top: 8px; }
+
+/* Karta wydarzenia */
+#karta {
+  position: absolute; left: 12px; bottom: 112px; width: 450px; box-sizing: border-box;
+  transform: translate(0, 24px); opacity: 0; transition: transform .35s ease-out, opacity .35s;
+  padding: 14px 20px 16px; background: var(--tlo); border: 3px solid var(--linia); border-radius: 16px; box-shadow: var(--cien);
+}
+#karta.wejscie { transform: none; opacity: 1; }
+#karta h2 { font-size: 24px; color: var(--zloto); }
+#karta p { font-size: 20px; }
+.karta-stopka { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.podpowiedz { font-size: 18px; color: #b9d6e6; }
+
+/* Dolny pasek */
+#dolny {
+  position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: flex; align-items: center; gap: 18px;
+  padding: 10px 14px; background: var(--tlo); border-top: 3px solid var(--linia); box-shadow: var(--cien);
+}
+#btn-tura { min-width: 290px; flex: none; }
+#os-czasu { flex: 1; display: flex; list-style: none; margin: 0; padding: 0; position: relative; }
+#os-czasu .punkt { flex: 1; min-width: 0; overflow-wrap: anywhere; hyphens: auto; position: relative; text-align: center; padding-top: 22px; font-size: 18px; line-height: 1.15; color: #c7dbe7; }
+#os-czasu .punkt::before { /* linia osi */
+  content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 4px; background: #46687d;
+}
+#os-czasu .punkt:first-child::before { left: 50%; }
+#os-czasu .punkt:last-child::before { right: 50%; }
+#os-czasu .punkt.minela::before { background: var(--zloto); }
+#os-czasu .punkt.minela + .punkt.biezaca::before, #os-czasu .punkt.biezaca::before { background: linear-gradient(90deg, var(--zloto) 50%, #46687d 50%); }
+#os-czasu .kropka { position: absolute; top: 0; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #46687d; border: 3px solid #c7dbe7; box-sizing: border-box; z-index: 1; }
+#os-czasu .minela .kropka { background: var(--zloto); border-color: var(--zloto); }
+#os-czasu .biezaca .kropka { background: #fff; border-color: var(--zloto); width: 26px; height: 26px; margin-left: -13px; top: -4px; box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.5); }
+#os-czasu .biezaca .podpis { color: var(--zloto); font-weight: 700; padding-top: 6px; display: inline-block; }
+#os-czasu .minela .podpis { color: #fff; }
+
+/* Widoki kamery */
+#widoki { position: absolute; right: 12px; bottom: 112px; display: flex; flex-direction: column; gap: 8px; width: 110px; }
+#widoki .przycisk { width: 100%; box-shadow: var(--cien); }
+
+/* Okno z zakładkami */
+#okno { z-index: 5; position: absolute; inset: 0; background: rgba(5, 14, 20, 0.7); display: flex; align-items: center; justify-content: center; animation: pojaw .25s; }
+.okno-ramka { width: min(1100px, calc(100% - 40px)); height: min(640px, calc(100% - 40px)); display: flex; flex-direction: column; background: var(--tlo); border: 3px solid var(--zloto); border-radius: 16px; box-shadow: var(--cien); overflow: hidden; }
+.okno-gora { display: flex; align-items: center; gap: 8px; padding: 10px 12px 0; background: #0a1822; border-bottom: 3px solid var(--linia); }
+.zakladka { padding: 10px 20px; border: 2px solid var(--linia); border-bottom: none; border-radius: 10px 10px 0 0; background: var(--tlo2); color: #fff; font-size: 20px; font-weight: 600; cursor: pointer; }
+.zakladka.aktywna { background: var(--zloto); color: #10222f; border-color: #fff; }
+.okno-gora .zamknij { margin-bottom: 6px; }
+.okno-tresc { padding: 14px 22px 20px; overflow-y: auto; flex: 1; }
+.okno-tresc h3 { font-size: 24px; color: var(--zloto); margin: 14px 0 8px; }
+.okno-tresc p { font-size: 20px; }
+.okno-tresc .wstep { margin-bottom: 8px; color: #d7e6ef; }
+.fk-kolumny { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fk-kol { border-radius: 10px; padding: 8px 14px 10px; border: 2px solid #fff; }
+.fk-kol.fakt { background: #14471f; }
+.fk-kol.fikcja { background: #6b3000; }
+.zr-wpis { margin-bottom: 10px; }
+.zr-tabela { border: 2px solid var(--linia); border-radius: 10px; overflow: hidden; }
+.zr-wiersz { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 12px; padding: 6px 12px; font-size: 19px; border-top: 1px solid #355569; }
+.zr-wiersz:first-child { border-top: none; }
+.zr-naglowek { background: var(--tlo2); font-weight: 700; }
+
+/* Ekrany tytułowy i końcowy */
+#tytulowy, #koniec { z-index: 5; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; transition: opacity .4s; }
+#tytulowy { background: linear-gradient(180deg, #0d2a3f, #1e5a78 60%, #2f7f9b); }
+#koniec { background: rgba(5, 14, 20, 0.78); animation: pojaw .4s; }
+#tytulowy.znika { opacity: 0; pointer-events: none; }
+.ekran-ramka { max-width: 860px; margin: 20px; padding: 28px 36px 32px; background: var(--tlo); border: 3px solid var(--zloto); border-radius: 18px; box-shadow: var(--cien); }
+.ekran-ramka h1 { font-size: 42px; line-height: 1.15; color: var(--zloto); margin-bottom: 18px; }
+.ekran-ramka .opis, .ekran-ramka > p { font-size: 22px; margin-bottom: 14px; }
+.instrukcja { text-align: left; font-size: 21px; margin: 12px auto 22px; padding-left: 28px; display: table; }
+#btn-start { display: block; margin: 0 auto; }
+.ekran-przyciski { display: flex; gap: 16px; justify-content: center; margin-top: 16px; }
+
+@keyframes pojaw { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wsuw-prawa { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1200px) {
+  .pole .wartosc { font-size: 21px; }
+  #pasek { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
