@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64">
+  <!-- Propozycja 3: przycisk drugorzędny („Kronika”, „Dalej”, zakładki).
+       Pole z terakoty w czarnej ramie jak pas na wazie, rząd kropek i „języczki” u góry.
+       Tekst w HTML, kolor #1E1A16 (ciemny na jasnej glinie). -->
+  <defs>
+    <linearGradient id="glina" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E39A5C"/>
+      <stop offset=".55" stop-color="#C8743A"/>
+      <stop offset="1" stop-color="#A85A26"/>
+    </linearGradient>
+    <linearGradient id="czern" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E2721"/>
+      <stop offset="1" stop-color="#141110"/>
+    </linearGradient>
+    <pattern id="jezyczki" width="10" height="7" patternUnits="userSpaceOnUse">
+      <path d="M1 0 H9 V2.5 C9 5.5 6.5 7 5 7 C3.5 7 1 5.5 1 2.5 Z" fill="#1E1A16"/>
+    </pattern>
+    <pattern id="kropki" width="9" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="4.5" cy="3" r="1.4" fill="#1E1A16"/>
+    </pattern>
+  </defs>
+  <!-- czarna rama (łagodnie wypukłe boki jak brzusiec naczynia) -->
+  <path d="M10 1 H230 Q239 1 239 10 V54 Q239 63 230 63 H10 Q1 63 1 54 V10 Q1 1 10 1Z" fill="url(#czern)"/>
+  <!-- pole terakoty -->
+  <path d="M12 5 H228 Q235 5 235 12 V52 Q235 59 228 59 H12 Q5 59 5 52 V12 Q5 5 12 5Z" fill="url(#glina)"/>
+  <!-- języczki u góry, kropki u dołu -->
+  <rect x="10" y="5" width="220" height="7" fill="url(#jezyczki)"/>
+  <line x1="10" y1="13.5" x2="230" y2="13.5" stroke="#1E1A16" stroke-width="1.2"/>
+  <line x1="10" y1="51" x2="230" y2="51" stroke="#1E1A16" stroke-width="1.2"/>
+  <rect x="12" y="52" width="216" height="6" fill="url(#kropki)"/>
+  <!-- delikatne przetarcie szkliwa -->
+  <path d="M12 15 H228 V24 Q120 30 12 24Z" fill="#FFFFFF" opacity=".10"/>
+</svg>

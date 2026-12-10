@@ -35,3 +35,17 @@
 | Low Poly Greek Temple Pack v1.0 (26 modeli, `assets/modele/LowPolyGreekTemple_v1.0/GLB/`) | reodesuxz | https://reodesuxz.itch.io/low-poly-greek-temple-pack | Własna: darmowe użycie w projektach, bez wymogu atrybucji (podziękowanie mile widziane), zakaz odsprzedaży i rozpowszechniania samych plików | 2026-12-08 |
 
 Użyte modele z paczki (skopiowane do `assets/modele/` z przedrostkiem `paczka-`): tholos, god_stele, altar, fountain, marble_bench, pithos_jar, cypress_tree.
+
+## Grafiki interfejsu i czcionka (`assets/ui/`, `assets/fonty/`)
+
+Wycinki zdjęć z `button-designs/zdjecia/` (pełny spis: `button-designs/zdjecia/ZRODLA-ZDJEC.md`), pobrane 2026-12-10.
+
+| Plik | Źródło | Autor | Licencja |
+|---|---|---|---|
+| waza-polysk.webp, waza-meander.webp, waza-palmeta.webp | ceramika-ornament-meander.jpg | wygenerowany (Gemini) | – (obraz wygenerowany) |
+| braz-kuty.webp | braz-kuty.jpg | wygenerowany (Gemini) | – (obraz wygenerowany) |
+| tarcza-patyna.webp | Bronze shield boss, https://commons.wikimedia.org/wiki/File:Bronze_shield_boss_MET_DP248056.jpg | The Metropolitan Museum of Art | CC0 |
+| papirus.webp | Blank papyrus paper, https://commons.wikimedia.org/wiki/File:Blank_papyrus_paper.jpg | B. Simpson (Cairocamels) | domena publiczna |
+| drewno.webp | Dark Wood, https://polyhaven.com/a/dark_wood | Dario Barresi, Dimitrios Savva, Rico Cilliers (Poly Haven) | CC0 |
+| zeton-zamknij.svg, zeton-pusty.svg | własny rysunek (button-designs/04) | projekt | – |
+| alegreya-sans-*-800-normal.woff2 | Alegreya Sans (Fontsource), https://fonts.google.com/specimen/Alegreya+Sans | Juan Pablo del Peral, Huerta Tipográfica | SIL Open Font License 1.1 (`assets/fonty/OFL-Alegreya-Sans.txt`) |

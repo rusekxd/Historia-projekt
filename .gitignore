@@ -5,3 +5,6 @@ dist/
 # Paczki modeli: surowe pliki źródłowe (FBX/OBJ/blend) tylko lokalnie
 assets/**/LowPolyGreekTemple_v1.0/
 assets/**/*.blend
+
+# zrzuty z testu przycisków (PNG, 33 MB) zostają lokalnie
+raporty/zrzuty/test-przyciski-*.png

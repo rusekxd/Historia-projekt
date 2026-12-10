@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120">
+  <!-- Propozycja 2: okrągłe przyciski widoków kamery jako tarcze (aspis).
+       Brązowy rant z perełkami, czarne pole, znak w ochrze. Od lewej: Platea, Ląd, Całość.
+       Każdą tarczę można wyciąć jako osobny plik (symbol #tarcza + znak). -->
+  <defs>
+    <radialGradient id="rant" cx=".4" cy=".3" r=".8">
+      <stop offset="0" stop-color="#F3D48E"/>
+      <stop offset=".45" stop-color="#B9823A"/>
+      <stop offset="1" stop-color="#5E3913"/>
+    </radialGradient>
+    <radialGradient id="pole" cx=".45" cy=".3" r=".75">
+      <stop offset="0" stop-color="#3B332B"/>
+      <stop offset=".6" stop-color="#1E1A16"/>
+      <stop offset="1" stop-color="#0F0C0A"/>
+    </radialGradient>
+    <radialGradient id="odblask" cx=".35" cy=".25" r=".5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <g id="tarcza">
+      <circle r="52" fill="#2A180A"/>
+      <circle r="50" fill="url(#rant)"/>
+      <circle r="41" fill="#4A2C10"/>
+      <circle r="39.5" fill="url(#pole)"/>
+      <!-- perełki na rancie -->
+      <g fill="#FBE7B0" stroke="#6B4218" stroke-width=".6">
+        <circle cx="0" cy="-45.5" r="1.9"/><circle cx="0" cy="45.5" r="1.9"/>
+        <circle cx="-45.5" cy="0" r="1.9"/><circle cx="45.5" cy="0" r="1.9"/>
+        <circle cx="32.2" cy="-32.2" r="1.9"/><circle cx="-32.2" cy="-32.2" r="1.9"/>
+        <circle cx="32.2" cy="32.2" r="1.9"/><circle cx="-32.2" cy="32.2" r="1.9"/>
+        <circle cx="17.4" cy="-42" r="1.9"/><circle cx="-17.4" cy="-42" r="1.9"/>
+        <circle cx="17.4" cy="42" r="1.9"/><circle cx="-17.4" cy="42" r="1.9"/>
+        <circle cx="42" cy="-17.4" r="1.9"/><circle cx="-42" cy="-17.4" r="1.9"/>
+        <circle cx="42" cy="17.4" r="1.9"/><circle cx="-42" cy="17.4" r="1.9"/>
+      </g>
+      <!-- cienki pierścień wewnętrzny jak na malowanej tarczy -->
+      <circle r="34" fill="none" stroke="#E2A93B" stroke-width="1" opacity=".55"/>
+    </g>
+  </defs>
+
+  <!-- Platea: płaska wydłużona wyspa NW–SE na falach -->
+  <g transform="translate(60 60)">
+    <use href="#tarcza"/>
+    <g fill="#E2A93B">
+      <path d="M-22 -3 C-16 -12 -2 -14 8 -9 C16 -5 22 -1 24 4 C14 6 2 4 -8 4 C-16 4 -22 2 -22 -3Z" transform="rotate(-18)"/>
+    </g>
+    <g fill="none" stroke="#5FC3C9" stroke-width="2.2" stroke-linecap="round">
+      <path d="M-24 14 q6 -5 12 0 t12 0 t12 0 t12 0"/>
+      <path d="M-18 22 q6 -5 12 0 t12 0 t12 0"/>
+    </g>
+    <circle r="50" fill="url(#odblask)"/>
+  </g>
+
+  <!-- Ląd: skarpa, dolina wadi ze źródłem -->
+  <g transform="translate(180 60)">
+    <use href="#tarcza"/>
+    <path d="M-27 12 L-14 -10 L-5 0 L4 -16 L17 2 L27 12 Z" fill="#E2A93B"/>
+    <path d="M4 -16 L7 -11 L2 -6 L6 0 L1 12" fill="none" stroke="#1E1A16" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M1 12 q-4 6 2 11" fill="none" stroke="#5FC3C9" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-27 17 H27" stroke="#E2A93B" stroke-width="2" opacity=".7"/>
+    <circle r="50" fill="url(#odblask)"/>
+  </g>
+
+  <!-- Całość: wyspa u góry, cieśnina, ląd ze skarpą u dołu -->
+  <g transform="translate(300 60)">
+    <use href="#tarcza"/>
+    <path d="M-27 10 L-17 4 L-7 8 L3 0 L13 7 L27 3 V19 H-27 Z" fill="#E2A93B"/>
+    <path d="M-17 -19 C-10 -25 4 -26 14 -21 C8 -16 -6 -14 -17 -19Z" fill="#E2A93B" transform="rotate(-10)"/>
+    <g fill="none" stroke="#5FC3C9" stroke-width="2.2" stroke-linecap="round">
+      <path d="M-24 -7 q6 -4 12 0 t12 0 t12 0 t12 0"/>
+    </g>
+    <circle r="50" fill="url(#odblask)"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 // Interfejs użytkownika (po polsku): ekran tytułowy, pasek, kronika, panele, oś czasu, zakładki.
 // Treści historyczne pochodzą wyłącznie z danych (teksty.json / wydarzenia.json); tu tylko etykiety.
-import { h, plakietki, animujLiczbe } from './dom.js';
+import { h, plakietki, animujLiczbe, ikona, IKONY } from './dom.js';
 import { PORY, formatujRok } from '../tury/silnik.js';
 
 const TYTUL_GRY = 'Kolonia: podróż w nieznane, nowe początki'; // domyślny; nadpisuje teksty.tytulowy.tytul
@@ -21,7 +21,20 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
   let koniecOtwarty = false;
   let koniecGry = false;
 
-  // ---------- Pasek górny ----------
+  // ---------- Kronika (przycisk w górnym rzędzie, zwój z wpisami pod nim) ----------
+  const listaKroniki = h('div', { class: 'kronika-lista', id: 'kronika-lista' });
+  const licznikKroniki = h('span', { id: 'kronika-licznik', title: 'Liczba wpisów' }, '0');
+  const przyciskKroniki = h('button', { class: 'przycisk zwoj kronika-przelacznik', id: 'btn-kronika', 'aria-expanded': 'false',
+    'aria-controls': 'kronika', onclick: () => przelaczKronike() }, 'Kronika', licznikKroniki);
+  const kronika = h('aside', { id: 'kronika', class: 'zwiniete', 'aria-label': 'Kronika' },
+    h('div', { class: 'kronika-cialo arkusz' }, listaKroniki));
+  function przelaczKronike(otwarta) {
+    const otw = otwarta ?? kronika.classList.contains('zwiniete');
+    kronika.classList.toggle('zwiniete', !otw);
+    przyciskKroniki.setAttribute('aria-expanded', String(otw));
+  }
+
+  // ---------- Górny rząd: tablica stanu (rok, pora, mieszkańcy, tura) i zwoje ----------
   const polaPaska = {
     rok: h('span', { class: 'wartosc', id: 'pasek-rok' }),
     pora: h('span', { class: 'wartosc', id: 'pasek-pora' }),
@@ -29,34 +42,22 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
     tura: h('span', { class: 'wartosc', id: 'pasek-tura' }),
   };
   const pole = (etykieta, el) => h('div', { class: 'pole' }, h('span', { class: 'etykieta' }, etykieta), el);
-  const przyciskHistoria = h('button', { class: 'przycisk', id: 'btn-historia', onclick: () => otworzOkno('historia') }, 'Historia kontra fikcja');
-  const przyciskZrodla = h('button', { class: 'przycisk', id: 'btn-zrodla', onclick: () => otworzOkno('zrodla') }, 'Źródła');
+  const przyciskHistoria = h('button', { class: 'przycisk zwoj', id: 'btn-historia', onclick: () => otworzOkno('historia') }, 'Historia kontra fikcja');
+  const przyciskZrodla = h('button', { class: 'przycisk zwoj', id: 'btn-zrodla', onclick: () => otworzOkno('zrodla') }, 'Źródła');
   const pasek = h('header', { id: 'pasek' },
-    pole('Rok', polaPaska.rok), pole('Pora roku', polaPaska.pora),
-    pole('Mieszkańcy', polaPaska.mieszkancy), pole('Tura', polaPaska.tura),
-    h('div', { class: 'rozpychacz' }), przyciskHistoria, przyciskZrodla);
+    h('div', { class: 'tablica', role: 'status' },
+      pole('Pora roku', polaPaska.pora), pole('Rok', polaPaska.rok),
+      pole('Mieszkańcy', polaPaska.mieszkancy), pole('Tura', polaPaska.tura)),
+    h('div', { class: 'rozpychacz' }), przyciskHistoria, przyciskZrodla, przyciskKroniki);
 
-  // ---------- Kronika ----------
-  const listaKroniki = h('div', { class: 'kronika-lista', id: 'kronika-lista' });
-  const licznikKroniki = h('span', { id: 'kronika-licznik' }, '0');
-  const kronika = h('aside', { id: 'kronika', class: 'zwiniete' },
-    h('button', { class: 'przycisk kronika-przelacznik', id: 'btn-kronika', 'aria-expanded': 'false',
-      onclick: () => przelaczKronike() }, 'Kronika (', licznikKroniki, ')'),
-    h('div', { class: 'kronika-cialo' },
-      listaKroniki));
-  function przelaczKronike(otwarta) {
-    const otw = otwarta ?? kronika.classList.contains('zwiniete');
-    kronika.classList.toggle('zwiniete', !otw);
-    document.getElementById('btn-kronika')?.setAttribute('aria-expanded', String(otw));
-  }
   let sekcjeKroniki = new Map();
   let liczbaWpisow = 0;
 
   // ---------- Panel obiektu ----------
   const panelTytul = h('h2', { id: 'panel-tytul' });
-  const panelTekst = h('p', { id: 'panel-tekst' });
+  const panelTekst = h('p', { id: 'panel-tekst', class: 'przewijany' });
   const panelZnaczniki = h('div', { id: 'panel-znaczniki' });
-  const panel = h('aside', { id: 'panel-obiektu', class: 'ukryty', role: 'dialog', 'aria-labelledby': 'panel-tytul' },
+  const panel = h('aside', { id: 'panel-obiektu', class: 'arkusz ukryty', role: 'dialog', 'aria-labelledby': 'panel-tytul' },
     h('button', { class: 'przycisk zamknij', id: 'panel-zamknij', 'aria-label': 'Zamknij panel', onclick: () => zamknijPanel() }, '×'),
     panelTytul, panelZnaczniki, panelTekst);
   function otworzPanel(id) {
@@ -65,24 +66,35 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
     panelTekst.textContent = wpis?.tekst ?? 'Brak opisu tego obiektu w danych.';
     panelZnaczniki.replaceChildren(plakietki(wpis ?? {}));
     panel.classList.remove('ukryty');
+    dopasujPanel();
   }
   function zamknijPanel() { panel.classList.add('ukryty'); }
+  /** Panel obiektu nie wchodzi na kartę wydarzenia: skraca się do wolnego miejsca nad nią (tekst się przewija). */
+  function dopasujPanel() {
+    if (panel.classList.contains('ukryty')) return;
+    panel.style.maxHeight = '';
+    if (karta.classList.contains('ukryty')) return;
+    const wolne = karta.getBoundingClientRect().top - panel.getBoundingClientRect().top - 24;
+    panel.style.maxHeight = `${Math.max(120, wolne)}px`;
+  }
+  window.addEventListener('resize', dopasujPanel);
 
   // ---------- Karta wydarzenia ----------
-  const karta = h('section', { id: 'karta', class: 'ukryty', 'aria-live': 'polite' });
+  const karta = h('section', { id: 'karta', class: 'arkusz ukryty', 'aria-live': 'polite' });
   function pokazWydarzenie(w, { ostatnie }) {
     return new Promise((resolve) => {
       const dalej = h('button', { class: 'przycisk glowny', id: 'btn-dalej' },
         ostatnie ? 'Zakończ' : 'Dalej');
       karta.replaceChildren(
-        h('h2', {}, w.tytul), plakietki(w), h('p', {}, w.tekst),
+        h('h2', {}, w.tytul), plakietki(w), h('p', { class: 'przewijany' }, w.tekst),
         h('div', { class: 'karta-stopka' }, h('span', { class: 'podpowiedz' }, 'Spacja lub →'), dalej));
       karta.classList.remove('ukryty');
-      requestAnimationFrame(() => karta.classList.add('wejscie'));
+      requestAnimationFrame(() => { karta.classList.add('wejscie'); dopasujPanel(); });
       kartaDalej = () => {
         kartaDalej = null;
         karta.classList.remove('wejscie');
         karta.classList.add('ukryty');
+        dopasujPanel();
         resolve();
       };
       dalej.addEventListener('click', () => kartaDalej?.());
@@ -104,11 +116,13 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
   // ---------- Widoki kamery ----------
   const widoki = h('div', { id: 'widoki' });
   if (ma('widok')) {
-    for (const [nazwa, etykieta] of [['calosc', 'Całość'], ['platea', 'Platea'], ['lad', 'Ląd']]) {
-      widoki.append(h('button', { class: 'przycisk', onclick: () => api.widok(nazwa) }, etykieta));
+    for (const [nazwa, etykieta] of [['platea', 'Platea'], ['lad', 'Ląd'], ['calosc', 'Całość']]) {
+      widoki.append(h('button', { class: 'tarcza', 'data-widok': nazwa, title: `Widok: ${etykieta}`, onclick: () => api.widok(nazwa) },
+        h('span', { class: 'lico' }, ikona(IKONY[nazwa])), h('span', { class: 'podpis' }, etykieta)));
     }
   }
-  if (ma('resetujKamere')) widoki.append(h('button', { class: 'przycisk', onclick: () => api.resetujKamere() }, 'Reset'));
+  if (ma('resetujKamere')) widoki.append(h('button', { class: 'zeton', title: 'Reset kamery', 'aria-label': 'Reset kamery',
+    onclick: () => api.resetujKamere() }, ikona(IKONY.reset)));
   if (!widoki.children.length) widoki.classList.add('ukryty');
 
   // ---------- Okno z zakładkami ----------
@@ -117,7 +131,7 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
   const paskiZakladek = Object.entries(zakladki).map(([k, e]) =>
     h('button', { class: 'zakladka', 'data-zakladka': k, role: 'tab', onclick: () => otworzOkno(k) }, e));
   const okno = h('div', { id: 'okno', class: 'ukryty', role: 'dialog', 'aria-modal': 'true' },
-    h('div', { class: 'okno-ramka' },
+    h('div', { class: 'okno-ramka arkusz' },
       h('div', { class: 'okno-gora', role: 'tablist' }, paskiZakladek,
         h('div', { class: 'rozpychacz' }),
         h('button', { class: 'przycisk zamknij', id: 'okno-zamknij', 'aria-label': 'Zamknij okno', onclick: () => zamknijOkno() }, '×')),
@@ -148,45 +162,69 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
           h('span', {}, m.autor), h('span', {}, m.licencja)))),
     ];
   }
+  let fokusPrzedOknem = null;
   function otworzOkno(nazwa) {
-    paskiZakladek.forEach((b) => b.classList.toggle('aktywna', b.dataset.zakladka === nazwa));
+    if (!oknoOtwarte) fokusPrzedOknem = document.activeElement;
+    paskiZakladek.forEach((b) => {
+      const akt = b.dataset.zakladka === nazwa;
+      b.classList.toggle('aktywna', akt);
+      b.setAttribute('aria-selected', String(akt));
+    });
     trescOkna.replaceChildren(...(nazwa === 'historia' ? zrobHistorie() : zrobZrodla()));
     trescOkna.scrollTop = 0;
     okno.classList.remove('ukryty');
     oknoOtwarte = true;
+    podOknem().forEach((el) => { el.inert = true; });
+    paskiZakladek.find((b) => b.dataset.zakladka === nazwa)?.focus({ preventScroll: true });
   }
-  function zamknijOkno() { okno.classList.add('ukryty'); oknoOtwarte = false; }
+  // Gdy okno jest otwarte, elementy pod nim są nieaktywne (Tab zostaje w oknie).
+  const podOknem = () => [pasek, kronika, widoki, panel, karta, dolny];
+  function zamknijOkno() {
+    if (!oknoOtwarte) return;
+    okno.classList.add('ukryty'); oknoOtwarte = false;
+    podOknem().forEach((el) => { el.inert = false; });
+    fokusPrzedOknem?.focus?.({ preventScroll: true });
+    fokusPrzedOknem = null;
+  }
 
   // ---------- Ekran końcowy ----------
   const koniecOkno = h('div', { id: 'koniec', class: 'ukryty', role: 'dialog' },
-    h('div', { class: 'ekran-ramka' },
+    h('div', { class: 'ekran-ramka arkusz' },
       h('h1', {}, teksty.koniec?.tytul ?? 'Koniec symulacji'),
       h('p', {}, teksty.koniec?.tekst ?? ''),
       h('div', { class: 'ekran-przyciski' },
         h('button', { class: 'przycisk glowny', id: 'btn-od-poczatku', onclick: () => { document.activeElement?.blur(); akcje.odNowa(); } }, 'Od początku'),
-        h('button', { class: 'przycisk', id: 'btn-ogladaj', onclick: () => { koniecOkno.classList.add('ukryty'); koniecOtwarty = false; } }, 'Oglądaj kolonię'))));
+        h('button', { class: 'przycisk zwoj', id: 'btn-ogladaj', onclick: () => { koniecOkno.classList.add('ukryty'); koniecOtwarty = false; } }, 'Oglądaj kolonię'))));
 
   // ---------- Ekran tytułowy ----------
   const tytulowy = h('div', { id: 'tytulowy', role: 'dialog', 'aria-labelledby': 'tytul-h1' },
-    h('div', { class: 'ekran-ramka' },
+    h('div', { class: 'tytul-uklad' },
       h('h1', { id: 'tytul-h1' }, teksty.tytulowy?.tytul ?? TYTUL_GRY),
       teksty.tytulowy?.opis ? h('p', { class: 'opis' }, teksty.tytulowy.opis) : null,
-      h('ul', { class: 'instrukcja' },
-        h('li', {}, 'Przeciągnij myszą, aby obracać widok.'),
-        h('li', {}, 'Prawy przycisk (lub Shift + przeciąganie): przesuwanie.'),
-        h('li', {}, 'Kółko myszy: przybliżanie i oddalanie.'),
-        h('li', {}, 'Kliknij obiekt, aby zobaczyć informacje.'),
-        h('li', {}, 'Przycisk „Następna pora roku” (lub Spacja) uruchamia kolejne wydarzenia.')),
+      h('div', { class: 'ekran-ramka arkusz' },
+        h('ul', { class: 'instrukcja' },
+          h('li', {}, 'Przeciągnij myszą, aby obracać widok.'),
+          h('li', {}, 'Prawy przycisk (lub Shift + przeciąganie): przesuwanie.'),
+          h('li', {}, 'Kółko myszy: przybliżanie i oddalanie.'),
+          h('li', {}, 'Kliknij obiekt, aby zobaczyć informacje.'),
+          h('li', {}, 'Przycisk „Następna pora roku” (lub Spacja) uruchamia kolejne wydarzenia.'))),
       h('button', { class: 'przycisk glowny', id: 'btn-start', onclick: () => zamknijTytulowy() }, 'Rozpocznij')));
+  // Dopóki ekran tytułowy jest otwarty, reszta interfejsu jest nieaktywna (Tab trafia tylko w „Rozpocznij”).
+  const podTytulowym = () => [pasek, kronika, widoki, panel, karta, dolny];
   function zamknijTytulowy() {
     if (!tytulOtwarty) return;
     tytulOtwarty = false;
+    podTytulowym().forEach((el) => { el.inert = false; });
+    korzen.classList.remove('przed-startem');
     tytulowy.classList.add('znika');
     setTimeout(() => tytulowy.classList.add('ukryty'), 400);
     akcje.start?.();
   }
 
   korzen.append(pasek, kronika, widoki, panel, karta, dolny, okno, koniecOkno, tytulowy);
+  podTytulowym().forEach((el) => { el.inert = true; });
+  korzen.classList.add('przed-startem');
+  requestAnimationFrame(() => document.getElementById('btn-start')?.focus({ preventScroll: true }));
   przelaczKronike(window.innerWidth >= 1500);
 
   // ---------- Klawiatura ----------
@@ -271,6 +309,7 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
     koniec() {
       koniecOtwarty = true;
       koniecOkno.classList.remove('ukryty');
+      requestAnimationFrame(() => document.getElementById('btn-od-poczatku')?.focus({ preventScroll: true }));
     },
   };
   listaKroniki.append(h('div', { class: 'kronika-wpis-pusty', id: 'kronika-pusta' }, 'Nic się jeszcze nie wydarzyło.'));
