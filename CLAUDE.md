@@ -109,8 +109,20 @@ Zasady:
   źródła w ZRODLA-ZDJEC.md), źródło rastrów: button-designs/_fabryka/fabryka.html, podgląd: podglad.html.
   Użytkownik wybrał: 6 główne, 7 widoki, 8 kronika, 4 zamykanie. WDROŻONE (style.css, src/ui/*, assets/ui/*.webp
   ~66 KB, assets/fonty/ Alegreya Sans 800 woff2, OFL). Test: raporty/test-przyciski.md; poprawione: podpisy tarcz
-  (podkładka), fokus na ekranie tytułowym (inert). Otwarte: Historia/Źródła/„Oglądaj kolonię” w starym stylu,
-  tarcze nie pokazują bieżącego widoku, panel obiektu do sprawdzenia ręcznie. Nie zacommitowane.
+  (podkładka), fokus na ekranie tytułowym (inert). Zwój także dla Historia/Źródła/„Oglądaj kolonię”.
+  Commit 2292089 na gałęzi przyciski-greckie (nie wypchnięty; zrzuty test-przyciski-*.png celowo poza gitem, 33 MB).
+  Otwarte: tarcze nie pokazują bieżącego widoku, panel obiektu do sprawdzenia ręcznie.
+- 2026-12-10: cały interfejs przerobiony pod przyciski (skill frontend-design). Zasada: papirus z wałkami (.arkusz)
+  = do czytania (karta, panel, kronika, okno, ekrany), czarny połysk + brąz = sterowanie/stan (tablica stanu).
+  Bez pełnych pasków: tablica stanu i zwoje unoszą się na scenie, dół to lekki cień z trasą podróży
+  (statek = bieżąca tura, podpisy tylko początek/koniec/bieżąca, reszta po najechaniu; mieści 10–12 tur).
+  Fakt = oliwka #4F6B2A, fikcja = ciemny turkus #1F6A72. Czcionka Alegreya Sans 400/700/800 osadzona.
+  Przed „Rozpocznij” widać tylko scenę i tytuł. dist ~3,45 MB. Test: raporty/test-interfejs.md; poprawione:
+  limit wysokości karty (przewijanie), panel obiektu skraca się nad kartą (dopasujPanel), okno przejmuje fokus
+  (inert pod spodem), fokus na zwojach, etykiety tablicy 16 px, mocniejszy cień pod osią. Zacommitowane na przyciski-greckie.
+  Otwarte (drobne): fokus nie przechodzi sam na „Dalej”, tarcze nie pokazują bieżącego widoku.
+  Uwaga CSS: reguły „#ui h3/p { margin: 0 }” i „#ui button { font: inherit }” mają wysoki priorytet,
+  nowe reguły marginesów/czcionek poprzedzaj #ui.
   Nowy szablon agy: narzedzia/lowca-obrazow.md.
   Zadania agy, które użytkownik woli puścić sam, daję mu jako gotowy prompt do wklejenia.
 
