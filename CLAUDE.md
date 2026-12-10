@@ -53,6 +53,8 @@ Zasady:
   (flagi przed -p, dlaczego: bezpieczniej dla parsera flag agy).
 - agy działa: tak, 2026-12-08 (`agy -p "napisz: działa"` → „działa”, domyślny model i Carbon Medium).
 - Podagenci: przeniesieni z agents/ do .claude/agents/ (2026-12-08), bo z agents/ Claude Code ich nie widzi.
+- GitHub: w tym repo `git config credential.username rusekxd` (konto Kacper-dudzinski nie ma zapisu, 403).
+  Brak gh; PR zakładam przez API (token z `git credential fill`, nie wypisywać go).
 
 ## Decyzje
 - 2026-12-08: plan etapu 1 zaakceptowany (z próbą pliku do oddania już w etapie 1).
@@ -91,7 +93,7 @@ Zasady:
   Dobrze, by grupa potwierdziła u nauczyciela, że kawałek lądu obok Platei jest OK.
 (Reszta: patrz „Do ustalenia” w instrukcje_kolonia.md)
 
-## Stan projektu (koniec dnia 2026-12-08)
+## Stan projektu (koniec dnia 2026-12-10)
 - Etap 0–1: zrobione, etap 1 zaakceptowany (commit 14013de na gałęzi etap-1; użytkownik zmerguje sam).
   Pracujemy na gałęzi etap-1 — NIE przełączać na main przed merge'em.
 - Etap 2 (scena B-kompakt): zbudowana; test raporty/test-etap2.md, recenzja raporty/recenzja-etap2.md.
@@ -103,14 +105,15 @@ Zasady:
   raporty/recenzja-etap2.md sekcja 5). Cały folder paczki w .gitignore.
 - Konwencja sceny: 1 j. = 1 m, północ = −Z, wschód = +X, środek wyspy (0,0,0), ląd na SW.
 
-- 2026-12-10: etap-1 zmerge'owany do main (PR #2), pracujemy na main.
+- 2026-12-10: etap-1 zmerge'owany do main (PR #2). Praca przycisków/interfejsu na gałęzi przyciski-greckie (PR #3,
+  użytkownik merguje sam w przeglądarce). Po merge'u: git checkout main && git pull, dalej na main.
 - 2026-12-10: propozycje przycisków (inspiracja: oprawy przycisków z Total War: Three Kingdoms, przeniesione
   do archaicznej Grecji) w button-designs/: 01–04 SVG, 05–08 rastry ze zdjęć Gemini (button-designs/zdjecia/,
   źródła w ZRODLA-ZDJEC.md), źródło rastrów: button-designs/_fabryka/fabryka.html, podgląd: podglad.html.
   Użytkownik wybrał: 6 główne, 7 widoki, 8 kronika, 4 zamykanie. WDROŻONE (style.css, src/ui/*, assets/ui/*.webp
   ~66 KB, assets/fonty/ Alegreya Sans 800 woff2, OFL). Test: raporty/test-przyciski.md; poprawione: podpisy tarcz
   (podkładka), fokus na ekranie tytułowym (inert). Zwój także dla Historia/Źródła/„Oglądaj kolonię”.
-  Commit 2292089 na gałęzi przyciski-greckie (nie wypchnięty; zrzuty test-przyciski-*.png celowo poza gitem, 33 MB).
+  Commity 2292089 + 02cd4b1 na gałęzi przyciski-greckie, PR #3 (zrzuty test-przyciski-*.png celowo poza gitem, 33 MB).
   Otwarte: tarcze nie pokazują bieżącego widoku, panel obiektu do sprawdzenia ręcznie.
 - 2026-12-10: cały interfejs przerobiony pod przyciski (skill frontend-design). Zasada: papirus z wałkami (.arkusz)
   = do czytania (karta, panel, kronika, okno, ekrany), czarny połysk + brąz = sterowanie/stan (tablica stanu).
@@ -134,10 +137,6 @@ Zasady:
    mieszkańców, ustrój A (wybierany oikista + Rada Siedmiu + zgromadzenie, potem coroczni urzędnicy), bez wzmianki
    o nierównościach, bez pola „przeskok”. Poprawić chronologię T4–T6 (rok 631 jeszcze na Platei), pominąć karę
    śmierci/klątwy ze Steli i IV 156 (obrzucanie). Cytat Hammera sprawdzić w książce przed użyciem.
-3. Nowy interfejs: plan wg skilla frontend-design przedstawiony 2026-12-08 („trasa podróży” zamiast osi czasu,
-   bez pasków, jeden przycisk „Kronika” z szufladą 3 zakładek, kamera Platea/Ląd/Całość, kolory: głębia #12303C,
-   wapień #EFE7D6, ochra #E2A93B, oliwka #9BB25A (fakt), turkus #5FC3C9 (fikcja/trasa), czcionka Alegreya Sans
-   osadzona). Użytkownik odpisał „Okej”, ale kazał przerwać — potwierdzić jutro przed budową.
-   Po budowie: zrzuty + design:design-critique, potem tester.
+3. Sprawdzić, czy PR #3 zmerge'owany; przełączyć się na main.
 4. Po potwierdzeniu ustaleń: historyk pisze dane/wydarzenia.json i dane/teksty.json (10 tur).
 5. Recenzja (Neon High) i pokazanie użytkownikowi etapów 2–3. Punkt kontrolny 13.12 (ląd gotowy, inaczej wariant C).
