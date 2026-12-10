@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Propozycje przycisków – podgląd</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700;800&display=block" rel="stylesheet">
+<style>
+  :root { --glebia: #12303C; --wapien: #EFE7D6; --ochra: #E2A93B; }
+  body { margin: 0; background: var(--glebia); color: var(--wapien); font-family: "Alegreya Sans", sans-serif; font-size: 19px; line-height: 1.45; }
+  main { max-width: 1240px; margin: 0 auto; padding: 32px 28px 60px; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 0 0 6px; }
+  .wstep { max-width: 68ch; margin: 0 0 28px; color: #cfd8d6; }
+  .siatka { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  figure { margin: 0; border: 1px solid #2c5363; border-radius: 6px; overflow: hidden; background: #0e2630; }
+  .scena { position: relative; height: 250px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; padding: 16px; box-sizing: border-box;
+           background: linear-gradient(rgba(10,30,40,.15), rgba(10,30,40,.35)), url(../raporty/zrzuty/etap2-platea.png) center 60% / cover; }
+  .scena img { max-width: 100%; max-height: 100%; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+  figcaption { padding: 12px 16px 16px; }
+  figcaption h2 { font-size: 23px; margin: 0 0 2px; }
+  figcaption h2 span { color: var(--ochra); margin-right: 6px; }
+  figcaption p { margin: 0; color: #cfd8d6; }
+  figcaption .plik { font-size: 16px; color: #8fb0ba; margin-top: 4px; }
+  /* przyciski SVG z prawdziwym napisem w HTML (tak działałyby w grze) */
+  .svgprz { position: relative; display: grid; place-items: center; border: 0; padding: 0; background: none; cursor: pointer;
+            font: 800 25px "Alegreya Sans", sans-serif; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); transition: filter .15s; }
+  .svgprz img { position: absolute; inset: 0; width: 100%; height: 100%; filter: none; }
+  .svgprz span { position: relative; }
+  .svgprz:hover { filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)) brightness(1.15); }
+  .p1 { width: 360px; height: 84px; color: var(--ochra); text-shadow: 0 1px 2px #000; }
+  .p3 { width: 200px; height: 58px; color: #1E1A16; font-size: 23px; }
+  .p4 { width: 56px; height: 56px; }
+  @media (max-width: 900px) { .siatka { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Propozycje przycisków</h1>
+  <p class="wstep">Inspiracja: oprawy przycisków ze strategii historycznych, przeniesione do archaicznej Grecji. Brąz, czarny połysk wazy, terakota, tarcza hoplity, papirus.
+    Propozycje 1–4 są wektorowe (SVG), 5–8 zrobiłem ze zdjęć Gemini. Najedź na przyciski 1 i 3, żeby zobaczyć podświetlenie. Napisz, które numery Ci się podobają, możesz też łączyć, np. „6 jako główny, 7 na widoki, 8 na kronikę”.</p>
+  <div class="siatka">
+    <figure>
+      <div class="scena"><button class="svgprz p1"><img src="01-meander-glowny.svg" alt=""><span>Następna pora roku</span></button></div>
+      <figcaption><h2><span>1</span>Meander w brązie</h2><p>Przycisk główny. Czarny połysk wazy w brązowej oprawie, pas meandra, palmety na końcach.</p><p class="plik">01-meander-glowny.svg · wektor, 3 KB</p></figcaption>
+    </figure>
+    <figure>
+      <div class="scena"><img src="02-tarcza-widoki.svg" alt="Tarcze widoków: Platea, Ląd, Całość" style="height:120px"></div>
+      <figcaption><h2><span>2</span>Tarcze hoplitów</h2><p>Widoki kamery. Brązowy rant z perełkami, czarne pole, znak w ochrze i turkusie.</p><p class="plik">02-tarcza-widoki.svg · wektor, 4 KB</p></figcaption>
+    </figure>
+    <figure>
+      <div class="scena"><button class="svgprz p3"><img src="03-terakota-drugorzedny.svg" alt=""><span>Kronika</span></button><button class="svgprz p3"><img src="03-terakota-drugorzedny.svg" alt=""><span>Dalej</span></button></div>
+      <figcaption><h2><span>3</span>Pas terakoty</h2><p>Przyciski drugorzędne i zakładki. Glina w czarnej ramie, języczki i kropki jak na naczyniu.</p><p class="plik">03-terakota-drugorzedny.svg · wektor, 2 KB</p></figcaption>
+    </figure>
+    <figure>
+      <div class="scena"><button class="svgprz p4" aria-label="Zamknij"><img src="04-zeton-zamknij.svg" alt=""></button></div>
+      <figcaption><h2><span>4</span>Brązowy żeton</h2><p>Zamykanie paneli i małe przyciski z ikoną (np. reset kamery).</p><p class="plik">04-zeton-zamknij.svg · wektor, 2 KB</p></figcaption>
+    </figure>
+    <figure>
+      <div class="scena"><img src="05-kuty-braz-glowny.jpg" alt="Kuty brąz: zwykły, najechany, wyłączony"></div>
+      <figcaption><h2><span>5</span>Kuty brąz z patyną</h2><p>Przycisk główny. Młotkowany brąz, grawerowany napis, zielona patyna z hełmu z VII w. p.n.e. Stany: zwykły, najechany, wyłączony.</p><p class="plik">05-kuty-braz-glowny.jpg · zdjęcia: braz-kuty (Gemini), hełm (Anagoria, CC BY 3.0)</p></figcaption>
+    </figure>
+    <figure>
+      <div class="scena"><img src="06-brzusiec-wazy-glowny.webp" alt="Brzusiec wazy: zwykły i najechany"></div>
+      <figcaption><h2><span>6</span>Brzusiec wazy</h2><p>Przycisk główny i „Rozpocznij”. Czarny połysk, pasy meandra, palmety w medalionach. Stany: zwykły, najechany.</p><p class="plik">06-brzusiec-wazy-glowny.webp · zdjęcie: ceramika-ornament-meander (Gemini)</p></figcaption>
+    </figure>
+    <figure>
+      <div class="scena"><img src="07-tarcze-patyna-widoki.png" alt="Tarcze z patyną: Platea, Ląd, Całość"></div>
+      <figcaption><h2><span>7</span>Tarcze z prawdziwego brązu</h2><p>Widoki kamery. Pole to zdjęcie greckiej tarczy z patyną z Metropolitan Museum. Wybrany widok ma złotą obwódkę.</p><p class="plik">07-tarcze-patyna-widoki.png · zdjęcia: tarcza (Met, CC0), braz-kuty (Gemini)</p></figcaption>
+    </figure>
+    <figure>
+      <div class="scena"><img src="08-zwoj-papirusu-drugorzedny.webp" alt="Zwoje papirusu: Kronika, Dalej, Historia kontra fikcja"></div>
+      <figcaption><h2><span>8</span>Zwój papirusu</h2><p>Kronika, Dalej i zakładki. Papirus na drewnianych wałkach z brązowymi końcówkami, licznik wpisów jak pieczęć.</p><p class="plik">08-zwoj-papirusu-drugorzedny.webp · zdjęcia: papirus (domena publiczna), drewno (Poly Haven, CC0)</p></figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

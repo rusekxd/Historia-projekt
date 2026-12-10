@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="84" viewBox="0 0 360 84">
+  <!-- Propozycja 1: przycisk główny „Następna pora roku”.
+       Czarny połysk wazy w brązowej oprawie, pas meandra, palmety na końcach.
+       Tekst nakładany w HTML (ramka nadaje się do border-image). -->
+  <defs>
+    <linearGradient id="braz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0CF86"/>
+      <stop offset=".35" stop-color="#C08A3E"/>
+      <stop offset=".7" stop-color="#7A4C1E"/>
+      <stop offset="1" stop-color="#A8732F"/>
+    </linearGradient>
+    <linearGradient id="brazKrawedz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A2C10"/>
+      <stop offset="1" stop-color="#2A180A"/>
+    </linearGradient>
+    <radialGradient id="polysk" cx=".5" cy=".15" r=".9">
+      <stop offset="0" stop-color="#3A322A"/>
+      <stop offset=".55" stop-color="#1E1A16"/>
+      <stop offset="1" stop-color="#110E0B"/>
+    </radialGradient>
+    <linearGradient id="odblask" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="meander" width="12" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 8.25 H1 V.75 H8.5 V4.75 H4.75 V8.25 H12" fill="none" stroke="#E2A93B" stroke-width="1.3" stroke-linejoin="miter"/>
+    </pattern>
+    <g id="palmeta">
+      <path d="M0 0 C-3 -6 -3 -13 0 -18 C3 -13 3 -6 0 0Z"/>
+      <path d="M0 0 C-7 -4 -11 -10 -11 -15 C-6 -12 -2 -6 0 0Z"/>
+      <path d="M0 0 C7 -4 11 -10 11 -15 C6 -12 2 -6 0 0Z"/>
+      <path d="M0 0 C-9 -1 -15 -5 -17 -9 C-11 -8 -4 -4 0 0Z"/>
+      <path d="M0 0 C9 -1 15 -5 17 -9 C11 -8 4 -4 0 0Z"/>
+      <circle cx="0" cy="2.5" r="2.6"/>
+    </g>
+  </defs>
+
+  <!-- oprawa z brązu: ścięte narożniki -->
+  <path d="M14 2 H346 L358 14 V70 L346 82 H14 L2 70 V14 Z" fill="url(#brazKrawedz)"/>
+  <path d="M15 4 H345 L356 15 V69 L345 80 H15 L4 69 V15 Z" fill="url(#braz)"/>
+  <!-- nity -->
+  <g fill="#F7DFA2" stroke="#5A3612" stroke-width=".8">
+    <circle cx="11" cy="42" r="2.2"/><circle cx="349" cy="42" r="2.2"/>
+  </g>
+  <!-- pole: czarny połysk -->
+  <path d="M22 10 H338 L348 20 V64 L338 74 H22 L12 64 V20 Z" fill="#2A180A"/>
+  <path d="M23 11.5 H337 L346.5 21 V63 L337 72.5 H23 L13.5 63 V21 Z" fill="url(#polysk)"/>
+  <!-- pasy meandra -->
+  <rect x="40" y="15" width="280" height="9" fill="url(#meander)" opacity=".9"/>
+  <rect x="40" y="60" width="280" height="9" fill="url(#meander)" opacity=".9" transform="rotate(180 180 64.5)"/>
+  <line x1="40" y1="26.5" x2="320" y2="26.5" stroke="#E2A93B" stroke-width=".8" opacity=".55"/>
+  <line x1="40" y1="57.5" x2="320" y2="57.5" stroke="#E2A93B" stroke-width=".8" opacity=".55"/>
+  <!-- palmety na końcach (obrócone do środka) -->
+  <g fill="#E2A93B">
+    <use href="#palmeta" transform="translate(30 42) rotate(90) scale(.78)"/>
+    <use href="#palmeta" transform="translate(330 42) rotate(-90) scale(.78)"/>
+  </g>
+  <!-- odblask lakieru -->
+  <path d="M24 12.5 H336 L345 21.5 V36 H15 V21.5 Z" fill="url(#odblask)"/>
+</svg>

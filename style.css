@@ -1,3 +1,11 @@
+/* Alegreya Sans (SIL OFL 1.1), osadzona: tylko grubość 800, zestawy latin + latin-ext (polskie znaki). */
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url(./assets/fonty/alegreya-sans-latin-800-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url(./assets/fonty/alegreya-sans-latin-ext-800-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
 html, body { margin: 0; height: 100%; overflow: hidden; background: #9fc9e0; }
 body { font-family: "Segoe UI", Arial, sans-serif; color: #fff; font-size: 20px; line-height: 1.4; }
 #scena { position: fixed; inset: 0; }
@@ -27,10 +35,58 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #fff; font-size: 20px;
   background: var(--tlo2); color: #fff; border: 2px solid var(--linia); font-size: 18px; font-weight: 600;
 }
 .przycisk:hover:not(:disabled) { background: #28506b; }
-.przycisk.glowny { background: var(--zloto); color: #10222f; border-color: #fff; font-size: 22px; font-weight: 700; padding: 10px 24px; }
-.przycisk.glowny:hover:not(:disabled) { background: #ffe08f; }
 .przycisk:disabled { opacity: 0.75; cursor: default; background: #4b5b66; color: #e8eef2; border-color: #8a9aa5; }
-.przycisk.zamknij { width: 44px; padding: 0; font-size: 30px; line-height: 1; }
+
+/* ---------- Przyciski w stylu przedmiotów z epoki (button-designs, propozycje 4, 6, 7, 8) ---------- */
+#ui { --ochra: #E2A93B; --wapien: #EFE7D6; --napis: "Alegreya Sans", "Segoe UI", sans-serif; }
+
+/* 6: przycisk główny jako brzusiec wazy: czarny połysk, pasy meandra, palmety w medalionach */
+.przycisk.glowny {
+  --pal: 34px; --pal-x: 12px; --pal-s: calc(var(--pal-x) + var(--pal) / 2);
+  position: relative; isolation: isolate; min-height: 64px; padding: 0 calc(var(--pal-x) * 2 + var(--pal) + 6px);
+  border: 0; border-radius: 999px; color: var(--ochra); text-shadow: 0 1px 2px #000;
+  font-family: var(--napis); font-size: 24px; font-weight: 800;
+  background: radial-gradient(ellipse 75% 32% at 50% 24%, rgba(255, 255, 255, .2), transparent 70%),
+              #120f0c url(./assets/ui/waza-polysk.webp) center / cover;
+  box-shadow: 0 0 0 2px #8A4A22, 0 0 0 4px #1a120c, 0 6px 14px rgba(0, 0, 0, .45);
+}
+.przycisk.glowny::before, .przycisk.glowny::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.przycisk.glowny::before { /* palmety z obwódką */
+  inset: 0; border-radius: inherit;
+  background:
+    radial-gradient(circle at var(--pal-s) 50%, transparent calc(var(--pal) / 2), #B8642E calc(var(--pal) / 2) calc(var(--pal) / 2 + 2px), #120f0c 0 calc(var(--pal) / 2 + 3.5px), transparent 0),
+    radial-gradient(circle at calc(100% - var(--pal-s)) 50%, transparent calc(var(--pal) / 2), #B8642E calc(var(--pal) / 2) calc(var(--pal) / 2 + 2px), #120f0c 0 calc(var(--pal) / 2 + 3.5px), transparent 0),
+    url(./assets/ui/waza-palmeta.webp) left var(--pal-x) center / var(--pal) var(--pal) no-repeat,
+    url(./assets/ui/waza-palmeta.webp) right var(--pal-x) center / var(--pal) var(--pal) no-repeat;
+}
+.przycisk.glowny::after { /* pasy meandra */
+  top: 5px; bottom: 5px; left: calc(var(--pal-x) + var(--pal) * .8); right: calc(var(--pal-x) + var(--pal) * .8);
+  background: url(./assets/ui/waza-meander.webp) left top / auto 11px repeat-x,
+              url(./assets/ui/waza-meander.webp) left bottom / auto 11px repeat-x;
+}
+.przycisk.glowny:hover:not(:disabled) {
+  color: #F6CF79; background: radial-gradient(ellipse 75% 32% at 50% 24%, rgba(255, 255, 255, .26), transparent 70%),
+              #120f0c url(./assets/ui/waza-polysk.webp) center / cover;
+  box-shadow: 0 0 0 2px #C9773A, 0 0 0 4px #1a120c, 0 0 18px rgba(226, 169, 59, .45);
+}
+.przycisk.glowny:active:not(:disabled) { transform: translateY(1px); }
+.przycisk.glowny:disabled { opacity: 1; color: #b9aa92; filter: grayscale(.65) brightness(.8);
+  background: #120f0c url(./assets/ui/waza-polysk.webp) center / cover; }
+#karta .przycisk.glowny { --pal: 28px; --pal-x: 10px; min-height: 52px; font-size: 22px; }
+#karta .przycisk.glowny::after { top: 4px; bottom: 4px; background-size: auto 9px; }
+
+/* Czcionka nowych przycisków: #ui w selektorze, bo „#ui button { font: inherit }” ma wyższy priorytet. */
+#ui .przycisk.glowny, #ui .zwoj, #ui .tarcza { font-family: var(--napis); font-weight: 800; }
+#ui .przycisk.glowny { font-size: 24px; }
+#ui #karta .przycisk.glowny { font-size: 22px; }
+#ui .zwoj { font-size: 22px; }
+#ui #pasek .zwoj { font-size: 20px; }
+#ui .tarcza { font-size: 19px; line-height: 1.1; }
+
+/* 4: zamykanie jako brązowy żeton */
+.przycisk.zamknij { width: 48px; height: 48px; min-height: 0; padding: 0; border: 0; border-radius: 0; font-size: 0;
+  background: url(./assets/ui/zeton-zamknij.svg) center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)); }
+.przycisk.zamknij:hover:not(:disabled) { background: url(./assets/ui/zeton-zamknij.svg) center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)) brightness(1.18); }
 
 /* Pasek górny */
 #pasek {
@@ -49,7 +105,36 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #fff; font-size: 20px;
 
 /* Kronika */
 #kronika { position: absolute; right: 12px; top: 70px; width: 330px; max-height: calc(100% - 70px - 118px - 230px); display: flex; flex-direction: column; }
-#kronika .kronika-przelacznik { align-self: flex-end; box-shadow: var(--cien); }
+#kronika .kronika-przelacznik { align-self: flex-end; }
+/* 8: zwój papirusu na drewnianych wałkach (Kronika, Historia kontra fikcja, Źródła, Oglądaj kolonię) */
+#ui .zwoj {
+  position: relative; height: 50px; min-height: 0; margin: 6px 16px; padding: 0 22px; border: 0; border-radius: 2px;
+  color: #2B1C0E; font-family: var(--napis); font-size: 22px; font-weight: 800;
+  background: linear-gradient(180deg, rgba(120, 80, 30, .3), transparent 18%, transparent 82%, rgba(120, 80, 30, .34)),
+              linear-gradient(rgba(239, 231, 214, .45), rgba(239, 231, 214, .45)),
+              #e9cf8f url(./assets/ui/papirus.webp) center / cover;
+  background-blend-mode: normal, soft-light, normal;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .35);
+}
+#ui .zwoj:hover:not(:disabled) { background: linear-gradient(180deg, rgba(120, 80, 30, .3), transparent 18%, transparent 82%, rgba(120, 80, 30, .34)),
+              linear-gradient(rgba(255, 248, 232, .6), rgba(255, 248, 232, .6)),
+              #e9cf8f url(./assets/ui/papirus.webp) center / cover;
+  background-blend-mode: normal, soft-light, normal; }
+#ui .zwoj::before, #ui .zwoj::after { /* wałki z brązowymi końcówkami */
+  content: ""; position: absolute; top: -6px; bottom: -6px; width: 22px; pointer-events: none;
+  background:
+    radial-gradient(closest-side, #FBE2A6, #B07A34 60%, #4A2C10 90%, transparent) center top / 22px 10px no-repeat,
+    radial-gradient(closest-side, #FBE2A6, #B07A34 60%, #4A2C10 90%, transparent) center bottom / 22px 10px no-repeat,
+    linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(255, 220, 170, .25) 40%, rgba(0, 0, 0, .6)) center / 16px calc(100% - 8px) no-repeat,
+    url(./assets/ui/drewno.webp) center / 16px calc(100% - 8px) no-repeat;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .4));
+}
+#ui .zwoj::before { left: -15px; } #ui .zwoj::after { right: -15px; }
+#ui #pasek .zwoj { height: 42px; margin: 0 16px; padding: 0 18px; }
+#ui #pasek .zwoj::before, #ui #pasek .zwoj::after { top: -5px; bottom: -5px; }
+#ui #pasek .zwoj + .zwoj { margin-left: 22px; }
+#kronika-licznik { display: inline-grid; place-items: center; min-width: 28px; height: 28px; margin-left: 8px; padding: 0 6px; box-sizing: border-box;
+  border-radius: 14px; background: #8E2F1C; color: #EFE7D6; font-size: 18px; vertical-align: 2px; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .3); }
 .kronika-cialo {
   margin-top: 8px; background: var(--tlo); border: 2px solid var(--linia); border-radius: 12px; box-shadow: var(--cien);
   display: flex; flex-direction: column; min-height: 0; overflow: hidden;
@@ -99,7 +184,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #fff; font-size: 20px;
   position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: flex; align-items: center; gap: 18px;
   padding: 10px 14px; background: var(--tlo); border-top: 3px solid var(--linia); box-shadow: var(--cien);
 }
-#btn-tura { min-width: 290px; flex: none; }
+#btn-tura { min-width: 340px; flex: none; }
 #os-czasu { flex: 1; display: flex; list-style: none; margin: 0; padding: 0; position: relative; }
 #os-czasu .punkt { flex: 1; min-width: 0; overflow-wrap: anywhere; hyphens: auto; position: relative; text-align: center; padding-top: 22px; font-size: 18px; line-height: 1.15; color: #c7dbe7; }
 #os-czasu .punkt::before { /* linia osi */
@@ -116,8 +201,30 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #fff; font-size: 20px;
 #os-czasu .minela .podpis { color: #fff; }
 
 /* Widoki kamery */
-#widoki { position: absolute; right: 12px; bottom: 112px; display: flex; flex-direction: column; gap: 8px; width: 110px; }
-#widoki .przycisk { width: 100%; box-shadow: var(--cien); }
+/* 7: widoki kamery jako tarcze z brązu z patyną */
+#widoki { position: absolute; right: 12px; bottom: 112px; display: flex; align-items: flex-start; gap: 12px; }
+.tarcza { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 84px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: #EFE7D6; font-family: var(--napis); font-size: 19px; font-weight: 800; line-height: 1.1;
+  text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, .7); }
+.tarcza .lico { position: relative; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, rgba(255, 240, 200, .45), transparent 55%), #A8732F url(./assets/ui/braz-kuty.webp) center / 170px;
+  box-shadow: inset 0 0 0 2px #2A180A, inset 0 -3px 5px rgba(40, 20, 0, .55), 0 4px 10px rgba(0, 0, 0, .45); }
+.tarcza .lico::before { content: ""; position: absolute; inset: 8px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, rgba(255, 255, 255, .12), transparent 60%), #3f5a4f url(./assets/ui/tarcza-patyna.webp) center / cover;
+  box-shadow: 0 0 0 2px #3A220D, inset 0 2px 6px rgba(0, 0, 0, .55); }
+.tarcza svg { position: relative; width: 44px; height: 44px; filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, .8)); }
+.tarcza:hover .lico { filter: brightness(1.12); box-shadow: inset 0 0 0 2px #2A180A, 0 0 0 3px #E2A93B, 0 0 14px rgba(226, 169, 59, .55); }
+.tarcza:active .lico { transform: translateY(1px); }
+#ui .tarcza:focus-visible, #ui .zeton:focus-visible { outline: none; }
+#ui .tarcza:focus-visible .lico { box-shadow: inset 0 0 0 2px #2A180A, 0 0 0 3px #12303C, 0 0 0 6px var(--zloto), 0 0 0 8px #12303C; }
+#ui .zeton:focus-visible { outline: 3px solid var(--zloto); outline-offset: 3px; box-shadow: 0 0 0 7px #12303C; border-radius: 50%; }
+/* Podpis pod tarczą na ciemnej podkładce (czytelny także na jasnym piasku i na rzutniku). */
+.tarcza .podpis { padding: 1px 9px 2px; border-radius: 6px; background: rgba(18, 48, 60, .88); box-shadow: 0 0 0 1px rgba(226, 169, 59, .45); text-shadow: none; }
+/* 4: mały brązowy żeton z ikoną (reset kamery) */
+.zeton { display: grid; place-items: center; width: 48px; height: 48px; margin-top: 18px; padding: 0; border: 0; cursor: pointer;
+  background: url(./assets/ui/zeton-pusty.svg) center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)); }
+.zeton svg { width: 24px; height: 24px; }
+.zeton:hover { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)) brightness(1.18); }
 
 /* Okno z zakładkami */
 #okno { z-index: 5; position: absolute; inset: 0; background: rgba(5, 14, 20, 0.7); display: flex; align-items: center; justify-content: center; animation: pojaw .25s; }

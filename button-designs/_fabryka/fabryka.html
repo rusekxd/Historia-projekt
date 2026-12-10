@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Fabryka przycisków rastrowych (propozycje 5–8)</title>
+<!-- Źródło propozycji rastrowych. Każdy .arkusz jest fotografowany do osobnego pliku
+     (node zrzut.mjs fabryka.html ../05-....jpg #p5). CSS da się potem przenieść do style.css. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@700;800&display=block" rel="stylesheet">
+<style>
+  :root {
+    --glebia: #12303C; --wapien: #EFE7D6; --ochra: #E2A93B; --polysk: #1E1A16;
+    --braz: #A8732F; --braz-ciemny: #6B4218; --krawedz: #2A180A; --patyna: #4E9C8A;
+    --Z: url(../zdjecia/);
+  }
+  body { margin: 0; padding: 24px; background: transparent; display: flex; flex-direction: column; gap: 24px; align-items: flex-start;
+         font-family: "Alegreya Sans", sans-serif; }
+  .arkusz { display: flex; gap: 28px; align-items: center; padding: 22px 26px; }
+  #p5 { background: var(--glebia); } /* JPG nie ma przezroczystości */
+  .napis { font-weight: 800; font-size: 25px; letter-spacing: .01em; }
+
+  /* ---------- 5: kuty brąz ---------- */
+  .b5 { position: relative; width: 360px; height: 84px; display: grid; place-items: center;
+        --sciecie: polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px); }
+  .b5 .krawedz { position: absolute; inset: 0; clip-path: var(--sciecie); background: var(--krawedz); }
+  .b5 .lico { position: absolute; inset: 3px; clip-path: var(--sciecie);
+              background:
+                radial-gradient(ellipse 60% 120% at 50% 0%, rgba(255,236,190,.35), transparent 60%),
+                linear-gradient(180deg, rgba(255,230,170,.18), rgba(60,30,5,.35)),
+                url(../zdjecia/braz-kuty.jpg) 30% 40% / 520px auto; }
+  /* patyna w narożnikach (zdjęcie hełmu, maska radialna) */
+  .b5 .patyna { position: absolute; inset: 3px; clip-path: var(--sciecie);
+                background: url(../zdjecia/braz-patyna-helm.jpg) -400px -600px / 1200px auto;
+                -webkit-mask: radial-gradient(circle at 0 0, #000 0 24px, transparent 58px),
+                              radial-gradient(circle at 100% 100%, #000 0 30px, transparent 70px),
+                              radial-gradient(circle at 100% 0, #000 0 10px, transparent 36px), radial-gradient(circle at 0 100%, #000 0 4px, transparent 22px);
+                opacity: .9; }
+  /* wpuszczony rowek wzdłuż krawędzi */
+  .b5 .rowek { position: absolute; inset: 9px; clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+               box-shadow: inset 0 0 0 1.5px rgba(42,24,10,.55); }
+  .b5 .rowek::after { content: ""; position: absolute; inset: 1.5px; clip-path: inherit; box-shadow: inset 0 0 0 1px rgba(255,235,190,.35); }
+  .b5 .nit { position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
+             background: radial-gradient(circle at 35% 30%, #FFF1C8, #B98439 60%, #4A2C10); box-shadow: 0 1px 1px rgba(0,0,0,.5); }
+  .b5 .nit.l { left: 18px; } .b5 .nit.p { right: 18px; }
+  /* napis grawerowany: ciemny rowek z jasnym odbiciem pod spodem */
+  .b5 .napis { position: relative; color: #3A220D; text-shadow: 0 1px 0 rgba(255,238,200,.65), 0 -1px 0 rgba(30,15,0,.35); }
+  .b5.najechany .lico { filter: brightness(1.12) saturate(1.1); }
+  .b5.wylaczony .lico { filter: grayscale(.7) brightness(.8); }
+  .b5.wylaczony .napis { color: #4a3a2a; }
+
+  /* ---------- 6: brzusiec wazy ---------- */
+  .b6 { position: relative; width: 360px; height: 84px; border-radius: 42px; display: grid; place-items: center; overflow: hidden;
+        background: #120f0c; box-shadow: 0 0 0 2px #8A4A22, 0 0 0 4px #1a120c, 0 6px 14px rgba(0,0,0,.45); }
+  /* pole: czarny połysk ze zdjęcia (górna, gładka część naczynia) */
+  .b6 .pole { position: absolute; inset: 0; background: url(../zdjecia/ceramika-ornament-meander.jpg) -300px -22px / 760px auto; }
+  /* pasy ornamentu u góry i u dołu (wycinek z rzędem palmet) */
+  .b6 .pas { position: absolute; left: 30px; right: 30px; height: 15px;
+             background: url(../zdjecia/ceramika-ornament-meander.jpg) 0 -101px / 484px auto; }
+  .b6 .palmeta { position: absolute; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%;
+             background: url(../zdjecia/ceramika-ornament-meander.jpg) -365px -184px / 726px auto;
+             box-shadow: 0 0 0 2px #B8642E, 0 0 0 3.5px #120f0c; }
+  .b6 .palmeta.l { left: 16px; } .b6 .palmeta.p { right: 16px; }
+  .b6 .pas.g { top: 5px; } .b6 .pas.d { bottom: 5px; transform: scaleY(-1); }
+  
+  .b6 .odblask { position: absolute; left: 8%; right: 8%; top: 20px; height: 20px; border-radius: 50%;
+                 background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.22), transparent 70%); }
+  .b6 .napis { position: relative; color: var(--ochra); text-shadow: 0 1px 2px #000; }
+  .b6.najechany .napis { color: #F6CF79; }
+  .b6.najechany { box-shadow: 0 0 0 2px #C9773A, 0 0 0 4px #1a120c, 0 0 18px rgba(226,169,59,.45); }
+
+  /* ---------- 7: tarcze z patyną ---------- */
+  #p7 { background: transparent; }
+  .b7 { position: relative; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; }
+  .b7 .rant { position: absolute; inset: 0; border-radius: 50%;
+              background: radial-gradient(circle at 35% 25%, rgba(255,240,200,.45), transparent 55%),
+                          url(../zdjecia/braz-kuty.jpg) 50% 50% / 260px auto;
+              box-shadow: inset 0 0 0 2px #2A180A, inset 0 -4px 6px rgba(40,20,0,.55), 0 4px 10px rgba(0,0,0,.45); }
+  /* pole: prawdziwa tarcza z brązu (Met, CC0), przycięta do koła */
+  .b7 .pole { position: absolute; inset: 11px; border-radius: 50%;
+              background: radial-gradient(circle at 40% 30%, rgba(255,255,255,.12), transparent 60%),
+                          url(../zdjecia/braz-patyna-tarcza.jpg) 46.6% 44.4% / 188px auto;
+              box-shadow: 0 0 0 2px #3A220D, inset 0 2px 6px rgba(0,0,0,.55); }
+  .b7 svg { position: relative; width: 58px; height: 58px; filter: drop-shadow(0 1.5px 1.5px rgba(0,0,0,.8)); }
+  .b7 .podpis { position: absolute; bottom: -34px; left: 50%; transform: translateX(-50%);
+                font-weight: 800; font-size: 20px; color: var(--wapien); text-shadow: 0 1px 3px #000; white-space: nowrap; }
+  .b7.aktywna .rant { box-shadow: inset 0 0 0 2px #2A180A, 0 0 0 3px var(--ochra), 0 0 16px rgba(226,169,59,.6); }
+  #p7 { padding-bottom: 52px; }
+
+  /* ---------- 8: zwój papirusu ---------- */
+  #p8 { background: transparent; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .b8 { position: relative; height: 62px; display: flex; align-items: center; }
+  .b8 .karta { position: relative; height: 50px; padding: 0 26px; display: grid; place-items: center;
+               background: linear-gradient(180deg, rgba(120,80,30,.28), transparent 18%, transparent 82%, rgba(120,80,30,.32)),
+                           linear-gradient(rgba(239,231,214,.45), rgba(239,231,214,.45)),
+                           url(../zdjecia/papirus-kronika.jpg) 40% 40% / 420px auto;
+               background-blend-mode: normal, soft-light, normal;
+               box-shadow: 0 3px 6px rgba(0,0,0,.35); }
+  .b8 .karta::before, .b8 .karta::after { content: ""; position: absolute; left: 0; right: 0; height: 3px;
+               background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(90,55,20,.25) 7px 9px); }
+  .b8 .karta::before { top: 0; } .b8 .karta::after { bottom: 0; }
+  .b8 .walek { position: relative; z-index: 1; width: 16px; height: 62px; border-radius: 8px;
+               background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(255,220,170,.25) 40%, rgba(0,0,0,.6)),
+                           url(../zdjecia/drewno-okretowe.jpg) 50% 50% / 200px auto;
+               box-shadow: 0 3px 5px rgba(0,0,0,.45); }
+  .b8 .walek::before, .b8 .walek::after { content: ""; position: absolute; left: -3px; width: 22px; height: 9px; border-radius: 5px;
+               background: radial-gradient(ellipse at 40% 30%, #FBE2A6, #B07A34 55%, #4A2C10); }
+  .b8 .walek::before { top: -5px; } .b8 .walek::after { bottom: -5px; }
+  .b8 .walek.l { margin-right: -4px; } .b8 .walek.p { margin-left: -4px; }
+  .b8 .napis { color: #2B1C0E; font-size: 24px; }
+  .b8 .licznik { display: inline-grid; place-items: center; min-width: 28px; height: 28px; margin-left: 8px; padding: 0 6px; box-sizing: border-box;
+                 border-radius: 14px; background: #8E2F1C; color: var(--wapien); font-size: 18px; vertical-align: 2px;
+                 box-shadow: inset 0 -2px 0 rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+  <!-- 5: kuty brąz (normalny, najechany, wyłączony) -->
+  <div class="arkusz" id="p5">
+    <div class="b5"><div class="krawedz"></div><div class="lico"></div><div class="patyna"></div><div class="rowek"></div>
+      <span class="nit l"></span><span class="nit p"></span><span class="napis">Następna pora roku</span></div>
+    <div class="b5 najechany"><div class="krawedz"></div><div class="lico"></div><div class="patyna"></div><div class="rowek"></div>
+      <span class="nit l"></span><span class="nit p"></span><span class="napis">Następna pora roku</span></div>
+    <div class="b5 wylaczony"><div class="krawedz"></div><div class="lico"></div><div class="patyna"></div><div class="rowek"></div>
+      <span class="nit l"></span><span class="nit p"></span><span class="napis">Trwa pora roku…</span></div>
+  </div>
+
+  <!-- 6: brzusiec wazy (normalny, najechany) -->
+  <div class="arkusz" id="p6">
+    <div class="b6"><div class="pole"></div><div class="pas g"></div><div class="pas d"></div><div class="odblask"></div><div class="palmeta l"></div><div class="palmeta p"></div><span class="napis">Następna pora roku</span></div>
+    <div class="b6 najechany"><div class="pole"></div><div class="pas g"></div><div class="pas d"></div><div class="odblask"></div><div class="palmeta l"></div><div class="palmeta p"></div><span class="napis">Rozpocznij</span></div>
+  </div>
+
+  <!-- 7: tarcze widoków (Platea aktywna) -->
+  <div class="arkusz" id="p7">
+    <div class="b7 aktywna"><div class="rant"></div><div class="pole"></div>
+      <svg viewBox="-30 -30 60 60"><path d="M-22 -3 C-16 -12 -2 -14 8 -9 C16 -5 22 -1 24 4 C14 6 2 4 -8 4 C-16 4 -22 2 -22 -3Z" transform="rotate(-18)" fill="#F2C35A"/>
+        <g fill="none" stroke="#7FE0E4" stroke-width="2.6" stroke-linecap="round"><path d="M-24 14 q6 -5 12 0 t12 0 t12 0 t12 0"/><path d="M-18 22 q6 -5 12 0 t12 0 t12 0"/></g></svg>
+      <span class="podpis">Platea</span></div>
+    <div class="b7"><div class="rant"></div><div class="pole"></div>
+      <svg viewBox="-30 -30 60 60"><path d="M-27 12 L-14 -10 L-5 0 L4 -16 L17 2 L27 12 Z" fill="#F2C35A"/>
+        <path d="M4 -16 L7 -11 L2 -6 L6 0 L1 12" fill="none" stroke="#1E1A16" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M1 12 q-4 6 2 11" fill="none" stroke="#7FE0E4" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <span class="podpis">Ląd</span></div>
+    <div class="b7"><div class="rant"></div><div class="pole"></div>
+      <svg viewBox="-30 -30 60 60"><path d="M-27 10 L-17 4 L-7 8 L3 0 L13 7 L27 3 V19 H-27 Z" fill="#F2C35A"/>
+        <path d="M-17 -19 C-10 -25 4 -26 14 -21 C8 -16 -6 -14 -17 -19Z" fill="#F2C35A" transform="rotate(-10)"/>
+        <path d="M-24 -7 q6 -4 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#7FE0E4" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span class="podpis">Całość</span></div>
+  </div>
+
+  <!-- 8: zwój papirusu -->
+  <div class="arkusz" id="p8">
+    <div class="b8"><span class="walek l"></span><span class="karta"><span class="napis">Kronika <span class="licznik">7</span></span></span><span class="walek p"></span></div>
+    <div class="b8"><span class="walek l"></span><span class="karta"><span class="napis">Dalej</span></span><span class="walek p"></span></div>
+    <div class="b8"><span class="walek l"></span><span class="karta"><span class="napis">Historia kontra fikcja</span></span><span class="walek p"></span></div>
+  </div>
+</body>
+</html>

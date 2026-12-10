@@ -1,6 +1,6 @@
 // Interfejs użytkownika (po polsku): ekran tytułowy, pasek, kronika, panele, oś czasu, zakładki.
 // Treści historyczne pochodzą wyłącznie z danych (teksty.json / wydarzenia.json); tu tylko etykiety.
-import { h, plakietki, animujLiczbe } from './dom.js';
+import { h, plakietki, animujLiczbe, ikona, IKONY } from './dom.js';
 import { PORY, formatujRok } from '../tury/silnik.js';
 
 const TYTUL_GRY = 'Kolonia: podróż w nieznane, nowe początki'; // domyślny; nadpisuje teksty.tytulowy.tytul
@@ -29,8 +29,8 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
     tura: h('span', { class: 'wartosc', id: 'pasek-tura' }),
   };
   const pole = (etykieta, el) => h('div', { class: 'pole' }, h('span', { class: 'etykieta' }, etykieta), el);
-  const przyciskHistoria = h('button', { class: 'przycisk', id: 'btn-historia', onclick: () => otworzOkno('historia') }, 'Historia kontra fikcja');
-  const przyciskZrodla = h('button', { class: 'przycisk', id: 'btn-zrodla', onclick: () => otworzOkno('zrodla') }, 'Źródła');
+  const przyciskHistoria = h('button', { class: 'przycisk zwoj', id: 'btn-historia', onclick: () => otworzOkno('historia') }, 'Historia kontra fikcja');
+  const przyciskZrodla = h('button', { class: 'przycisk zwoj', id: 'btn-zrodla', onclick: () => otworzOkno('zrodla') }, 'Źródła');
   const pasek = h('header', { id: 'pasek' },
     pole('Rok', polaPaska.rok), pole('Pora roku', polaPaska.pora),
     pole('Mieszkańcy', polaPaska.mieszkancy), pole('Tura', polaPaska.tura),
@@ -38,10 +38,10 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
 
   // ---------- Kronika ----------
   const listaKroniki = h('div', { class: 'kronika-lista', id: 'kronika-lista' });
-  const licznikKroniki = h('span', { id: 'kronika-licznik' }, '0');
+  const licznikKroniki = h('span', { id: 'kronika-licznik', title: 'Liczba wpisów' }, '0');
   const kronika = h('aside', { id: 'kronika', class: 'zwiniete' },
-    h('button', { class: 'przycisk kronika-przelacznik', id: 'btn-kronika', 'aria-expanded': 'false',
-      onclick: () => przelaczKronike() }, 'Kronika (', licznikKroniki, ')'),
+    h('button', { class: 'przycisk zwoj kronika-przelacznik', id: 'btn-kronika', 'aria-expanded': 'false',
+      onclick: () => przelaczKronike() }, 'Kronika', licznikKroniki),
     h('div', { class: 'kronika-cialo' },
       listaKroniki));
   function przelaczKronike(otwarta) {
@@ -104,11 +104,13 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
   // ---------- Widoki kamery ----------
   const widoki = h('div', { id: 'widoki' });
   if (ma('widok')) {
-    for (const [nazwa, etykieta] of [['calosc', 'Całość'], ['platea', 'Platea'], ['lad', 'Ląd']]) {
-      widoki.append(h('button', { class: 'przycisk', onclick: () => api.widok(nazwa) }, etykieta));
+    for (const [nazwa, etykieta] of [['platea', 'Platea'], ['lad', 'Ląd'], ['calosc', 'Całość']]) {
+      widoki.append(h('button', { class: 'tarcza', 'data-widok': nazwa, title: `Widok: ${etykieta}`, onclick: () => api.widok(nazwa) },
+        h('span', { class: 'lico' }, ikona(IKONY[nazwa])), h('span', { class: 'podpis' }, etykieta)));
     }
   }
-  if (ma('resetujKamere')) widoki.append(h('button', { class: 'przycisk', onclick: () => api.resetujKamere() }, 'Reset'));
+  if (ma('resetujKamere')) widoki.append(h('button', { class: 'zeton', title: 'Reset kamery', 'aria-label': 'Reset kamery',
+    onclick: () => api.resetujKamere() }, ikona(IKONY.reset)));
   if (!widoki.children.length) widoki.classList.add('ukryty');
 
   // ---------- Okno z zakładkami ----------
@@ -164,7 +166,7 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
       h('p', {}, teksty.koniec?.tekst ?? ''),
       h('div', { class: 'ekran-przyciski' },
         h('button', { class: 'przycisk glowny', id: 'btn-od-poczatku', onclick: () => { document.activeElement?.blur(); akcje.odNowa(); } }, 'Od początku'),
-        h('button', { class: 'przycisk', id: 'btn-ogladaj', onclick: () => { koniecOkno.classList.add('ukryty'); koniecOtwarty = false; } }, 'Oglądaj kolonię'))));
+        h('button', { class: 'przycisk zwoj', id: 'btn-ogladaj', onclick: () => { koniecOkno.classList.add('ukryty'); koniecOtwarty = false; } }, 'Oglądaj kolonię'))));
 
   // ---------- Ekran tytułowy ----------
   const tytulowy = h('div', { id: 'tytulowy', role: 'dialog', 'aria-labelledby': 'tytul-h1' },
@@ -178,15 +180,20 @@ export function stworzInterfejs({ api, dane, teksty, akcje }) {
         h('li', {}, 'Kliknij obiekt, aby zobaczyć informacje.'),
         h('li', {}, 'Przycisk „Następna pora roku” (lub Spacja) uruchamia kolejne wydarzenia.')),
       h('button', { class: 'przycisk glowny', id: 'btn-start', onclick: () => zamknijTytulowy() }, 'Rozpocznij')));
+  // Dopóki ekran tytułowy jest otwarty, reszta interfejsu jest nieaktywna (Tab trafia tylko w „Rozpocznij”).
+  const podTytulowym = () => [pasek, kronika, widoki, panel, karta, dolny];
   function zamknijTytulowy() {
     if (!tytulOtwarty) return;
     tytulOtwarty = false;
+    podTytulowym().forEach((el) => { el.inert = false; });
     tytulowy.classList.add('znika');
     setTimeout(() => tytulowy.classList.add('ukryty'), 400);
     akcje.start?.();
   }
 
   korzen.append(pasek, kronika, widoki, panel, karta, dolny, okno, koniecOkno, tytulowy);
+  podTytulowym().forEach((el) => { el.inert = true; });
+  requestAnimationFrame(() => document.getElementById('btn-start')?.focus({ preventScroll: true }));
   przelaczKronike(window.innerWidth >= 1500);
 
   // ---------- Klawiatura ----------

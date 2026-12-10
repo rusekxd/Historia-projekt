@@ -46,10 +46,10 @@ Zasady:
 - Uwagi z recenzji oceniasz sam: poprawiasz to, co słuszne, resztę opisujesz użytkownikowi.
 
 ## Konfiguracja
-- MODEL_RECENZENTA: gemini-4-carbon-medium
-  (Carbon to flagowy Gemini, na nim stoi domyślny Orchestrator; Gemini zamiast Claude, żeby recenzja
-  była niezależna od modelu, który pisze kod. Do pozostałych zadań agy: domyślny model.)
-- Wywołanie recenzji: `timeout 900 agy --model gemini-4-carbon-medium -p "$(cat zadania/<plik>.md)" < /dev/null`
+- MODEL_RECENZENTA: gemini-4-neon-high (zmiana z gemini-4-carbon-medium 2026-12-10, decyzja użytkownika)
+  (Gemini zamiast Claude, żeby recenzja była niezależna od modelu, który pisze kod.
+  Do pozostałych zadań agy: domyślny model.)
+- Wywołanie recenzji: `timeout 900 agy --model gemini-4-neon-high -p "$(cat zadania/<plik>.md)" < /dev/null`
   (flagi przed -p, dlaczego: bezpieczniej dla parsera flag agy).
 - agy działa: tak, 2026-12-08 (`agy -p "napisz: działa"` → „działa”, domyślny model i Carbon Medium).
 - Podagenci: przeniesieni z agents/ do .claude/agents/ (2026-12-08), bo z agents/ Claude Code ich nie widzi.
@@ -103,6 +103,17 @@ Zasady:
   raporty/recenzja-etap2.md sekcja 5). Cały folder paczki w .gitignore.
 - Konwencja sceny: 1 j. = 1 m, północ = −Z, wschód = +X, środek wyspy (0,0,0), ląd na SW.
 
+- 2026-12-10: etap-1 zmerge'owany do main (PR #2), pracujemy na main.
+- 2026-12-10: propozycje przycisków (inspiracja: oprawy przycisków z Total War: Three Kingdoms, przeniesione
+  do archaicznej Grecji) w button-designs/: 01–04 SVG, 05–08 rastry ze zdjęć Gemini (button-designs/zdjecia/,
+  źródła w ZRODLA-ZDJEC.md), źródło rastrów: button-designs/_fabryka/fabryka.html, podgląd: podglad.html.
+  Użytkownik wybrał: 6 główne, 7 widoki, 8 kronika, 4 zamykanie. WDROŻONE (style.css, src/ui/*, assets/ui/*.webp
+  ~66 KB, assets/fonty/ Alegreya Sans 800 woff2, OFL). Test: raporty/test-przyciski.md; poprawione: podpisy tarcz
+  (podkładka), fokus na ekranie tytułowym (inert). Otwarte: Historia/Źródła/„Oglądaj kolonię” w starym stylu,
+  tarcze nie pokazują bieżącego widoku, panel obiektu do sprawdzenia ręcznie. Nie zacommitowane.
+  Nowy szablon agy: narzedzia/lowca-obrazow.md.
+  Zadania agy, które użytkownik woli puścić sam, daję mu jako gotowy prompt do wklejenia.
+
 ## Do zrobienia jutro (w tej kolejności)
 1. Przeczytać raport poprawek sceny (zrzuty etap2-poprawki-*), ocenić.
 2. Ustalenia „Do ustalenia” (użytkownik powierzył mi wybór; propozycja dane/propozycja-ustalen.md, recenzja
@@ -117,4 +128,4 @@ Zasady:
    osadzona). Użytkownik odpisał „Okej”, ale kazał przerwać — potwierdzić jutro przed budową.
    Po budowie: zrzuty + design:design-critique, potem tester.
 4. Po potwierdzeniu ustaleń: historyk pisze dane/wydarzenia.json i dane/teksty.json (10 tur).
-5. Recenzja Carbon i pokazanie użytkownikowi etapów 2–3. Punkt kontrolny 13.12 (ląd gotowy, inaczej wariant C).
+5. Recenzja (Neon High) i pokazanie użytkownikowi etapów 2–3. Punkt kontrolny 13.12 (ląd gotowy, inaczej wariant C).
